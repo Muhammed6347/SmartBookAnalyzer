@@ -9,10 +9,13 @@ import pytest
 
 from book_analyzer.evren import (
     DEFAULT_EMBEDDING_MODEL,
+    DEFAULT_OCR_MODEL,
     DEFAULT_RERANK_MODEL,
     EvrenEmbedder,
     EvrenError,
+    EvrenOcrClient,
     EvrenReranker,
+    OcrResult,
     RerankResult,
     ensure_evren_terms_accepted,
     load_dotenv,
@@ -303,3 +306,108 @@ def test_reranker_http_and_malformed_errors():
     with EvrenReranker("test-evren-key", transport=dup_idx) as reranker:
         with pytest.raises(EvrenError, match="dizin"):
             reranker.rerank("sorgu", ["belge"])
+
+
+def test_ocr_client_encodes_file_and_parses_response(tmp_path):
+    png_bytes = b"\x89PNG\r\n\x1a\nfake-png-content"
+    image_path = tmp_path / "page.png"
+    image_path.write_bytes(png_bytes)
+
+    seen_payloads: list[tuple[str, dict]] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen_payloads.append((request.url.path, json.loads(request.content)))
+        return httpx.Response(
+            200,
+            json={
+                "text": "Bölüm 1\nÖrnek metin.",
+                "pages": [{"page": 1, "width": 800, "height": 1100, "text": "Bölüm 1\nÖrnek metin."}],
+            },
+        )
+
+    with EvrenOcrClient("test-evren-key", transport=httpx.MockTransport(handler)) as client:
+        result = client.recognize(image_path)
+
+    assert len(seen_payloads) == 1
+    path, payload = seen_payloads[0]
+    assert path == "/v1/ocr"
+    assert payload["model"] == DEFAULT_OCR_MODEL
+    assert payload["layout"] is False
+    assert payload["image"].startswith("data:image/png;base64,")
+    assert result == OcrResult(
+        model=DEFAULT_OCR_MODEL,
+        text="Bölüm 1\nÖrnek metin.",
+        pages=({"page": 1, "width": 800, "height": 1100, "text": "Bölüm 1\nÖrnek metin."},),
+    )
+
+
+def test_ocr_client_accepts_bytes_and_falls_back_to_pages():
+    jpeg_bytes = b"\xff\xd8\xff\xe0dummy-jpeg"
+    seen_payloads: list[dict] = []
+
+    def handler(request: httpx.Request) -> httpx.Response:
+        seen_payloads.append(json.loads(request.content))
+        return httpx.Response(
+            200,
+            json={"pages": [{"page": 1, "text": "İlk parça"}, {"page": 2, "text": "İkinci parça"}]},
+        )
+
+    with EvrenOcrClient("test-evren-key", model="dots-ocr", transport=httpx.MockTransport(handler)) as client:
+        result = client.recognize(jpeg_bytes, layout=True)
+
+    assert seen_payloads[0]["model"] == "dots-ocr"
+    assert seen_payloads[0]["layout"] is True
+    assert seen_payloads[0]["image"].startswith("data:image/jpeg;base64,")
+    assert result.text == "İlk parça\nİkinci parça"
+    assert len(result.pages) == 2
+
+
+def test_ocr_client_validates_inputs(tmp_path):
+    with pytest.raises(ValueError, match="modeli adı boş"):
+        EvrenOcrClient("test-evren-key", model="   ")
+
+    empty_file = tmp_path / "empty.png"
+    empty_file.write_bytes(b"")
+    bad_ext = tmp_path / "notes.txt"
+    bad_ext.write_text("merhaba", encoding="utf-8")
+
+    transport = httpx.MockTransport(lambda _: httpx.Response(200, json={"text": "ok"}))
+    with EvrenOcrClient("test-evren-key", transport=transport) as client:
+        with pytest.raises(FileNotFoundError, match="bulunamadı"):
+            client.recognize(tmp_path / "yok.png")
+        with pytest.raises(ValueError, match="dosya olmalıdır"):
+            client.recognize(tmp_path)
+        with pytest.raises(ValueError, match="boş olamaz"):
+            client.recognize(empty_file)
+        with pytest.raises(ValueError, match="MIME"):
+            client.recognize(bad_ext)
+        with pytest.raises(ValueError, match="MIME"):
+            client.recognize(b"not-an-image")
+        with pytest.raises(ValueError, match="layout"):
+            client.recognize(b"\x89PNG\r\n\x1a\nx", layout="yes")  # type: ignore[arg-type]
+
+
+def test_ocr_client_http_timeout_and_malformed_errors():
+    http_err = httpx.MockTransport(
+        lambda _: httpx.Response(429, json={"error": {"code": "rate_limit", "message": "Çok fazla istek"}})
+    )
+    with EvrenOcrClient("test-evren-key", transport=http_err) as client:
+        with pytest.raises(EvrenError, match="429"):
+            client.recognize(b"\x89PNG\r\n\x1a\nx")
+
+    bad_pages = httpx.MockTransport(lambda _: httpx.Response(200, json={"text": "ok", "pages": "geçersiz"}))
+    with EvrenOcrClient("test-evren-key", transport=bad_pages) as client:
+        with pytest.raises(EvrenError, match="pages"):
+            client.recognize(b"\x89PNG\r\n\x1a\nx")
+
+    missing_text = httpx.MockTransport(lambda _: httpx.Response(200, json={"pages": []}))
+    with EvrenOcrClient("test-evren-key", transport=missing_text) as client:
+        with pytest.raises(EvrenError, match="text"):
+            client.recognize(b"\x89PNG\r\n\x1a\nx")
+
+    def raise_timeout(_: httpx.Request) -> httpx.Response:
+        raise httpx.ReadTimeout("timeout")
+
+    with EvrenOcrClient("test-evren-key", transport=httpx.MockTransport(raise_timeout)) as client:
+        with pytest.raises(EvrenError, match="zaman aşımına"):
+            client.recognize(b"\x89PNG\r\n\x1a\nx")

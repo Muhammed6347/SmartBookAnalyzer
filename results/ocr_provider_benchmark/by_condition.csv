@@ -1,0 +1,17 @@
+method,condition,pages,mean_cer,mean_wer,mean_cer_markdown_stripped,mean_wer_markdown_stripped,median_ms
+tesseract_raw_psm3,normal,3,0.0,0.0,0.0,0.0,792.76
+tesseract_raw_psm3,golgeli,3,0.442951,0.563343,0.442951,0.563343,795.32
+tesseract_raw_psm3,egik,3,0.011257,0.061064,0.011257,0.061064,859.61
+tesseract_raw_psm3,perspektif,3,0.580925,0.647977,0.580925,0.647977,753.58
+tesseract_processed_auto_quality,normal,3,0.0,0.0,0.0,0.0,769.07
+tesseract_processed_auto_quality,golgeli,3,0.0,0.0,0.0,0.0,1197.78
+tesseract_processed_auto_quality,egik,3,0.0,0.0,0.0,0.0,1230.74
+tesseract_processed_auto_quality,perspektif,3,0.001495,0.010898,0.001495,0.010898,752.01
+evren_dots_ocr,normal,3,0.0,0.0,0.0,0.0,2544.37
+evren_dots_ocr,golgeli,3,0.004438,0.017114,0.0,0.0,4181.63
+evren_dots_ocr,egik,3,0.004537,0.016588,0.0,0.0,2597.62
+evren_dots_ocr,perspektif,3,0.00299,0.010898,0.0,0.0,2586.93
+evren_deepseek_ocr_2,normal,3,0.007975,0.024906,0.0,0.0,1667.5
+evren_deepseek_ocr_2,golgeli,3,0.011813,0.034063,0.007375,0.016949,3095.62
+evren_deepseek_ocr_2,egik,3,0.004537,0.016588,0.0,0.0,1621.05
+evren_deepseek_ocr_2,perspektif,3,0.004596,0.016646,0.0,0.0,1690.88

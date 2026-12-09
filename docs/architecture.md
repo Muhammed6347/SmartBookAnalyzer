@@ -32,7 +32,7 @@ flowchart LR
 | `text_processing.py` & `sentences.py` | 15.1 izlenebilir NFC/boşluk/yumuşak-tire normalizasyonu (`NormalizedText`) ve Türkçe cümle ayırıcı. |
 | `retrieval.py` & `hierarchical_rag.py` | Düz (`LocalRetriever`) ve bölüm–başlık–paragraf–pasaj ağaçlı (`HierarchicalRetriever`) ChromaDB kosinüs indeksi. |
 | `semantic_hierarchy.py` & `semantic_retrieval.py` | Özgün satır/paragraf adreslerini koruyan cümle pasajı hiyerarşisi (`SemanticHierarchy`) ve izlenebilir indeks (`SemanticIndex`). |
-| `embeddings.py` & `evren.py` & `rerank_retrieval.py` | Varsayılan yerel CPU `intfloat/multilingual-e5-small` (384 boyut) ile isteğe bağlı EVREN `qwen3-embedding-8b` (4096 boyut) + `qwen3-reranker-8b` (`RerankedHierarchicalRetriever`). |
+| `embeddings.py` & `evren.py` & `rerank_retrieval.py` | Varsayılan yerel CPU `intfloat/multilingual-e5-small` (384 boyut) ile isteğe bağlı EVREN `qwen3-embedding-8b` (4096 boyut), `qwen3-reranker-8b` (`RerankedHierarchicalRetriever`) ve deneysel `EvrenOcrClient` (`POST /v1/ocr`: `dots-ocr`, `deepseek-ocr-2`). |
 | `llm.py` | Varsayılan yerel Ollama `qwen3:4b` (`OllamaClient`, çoklu model destekli) ve isteğe bağlı NVIDIA NIM (`NvidiaNimClient`, `thinkingmachines/inkling-2-small`). |
 | `qa.py` | İki aşamalı kaynaklı soru-cevap: birebir kanıt alıntısı / sentez + bağımsız kanıt denetimi (`strict_grounding=True` ile cümle kayıtları ve prompt-injection koruması). |
 | `summarization.py` & `grounded_summary.py` | Alıntı seçimi (`extractive`) ve kaynaklı doğal özetleme (`grounded`); 8192 baytı aşan kitaplarda özgün `Excerpt` kimliklerini koruyan aşamalı indirgeme (*map-reduce*). |
@@ -44,7 +44,7 @@ flowchart LR
 ## 3. Kritik Mimari Kararlar
 
 ### 3.1 Varsayılan Yerel Gizlilik ve Seçilebilir Sağlayıcılar
-- Varsayılan yapılandırmada hiçbir veri dış servislere gönderilmez: tüm OCR, embedding (`E5-small`), vektör arama (`ChromaDB`) ve LLM (`Ollama qwen3:4b`) yerel makinede çalışır.
+- Varsayılan yapılandırmada hiçbir veri dış servislere gönderilmez: tüm OCR (`Tesseract`), embedding (`E5-small`), vektör arama (`ChromaDB`) ve LLM (`Ollama qwen3:4b`) yerel makinede çalışır. FastAPI yükleme akışı sayfa görsellerinin dışa çıkmaması için OCR'da yalnızca yerel Tesseract kullanır; `EvrenOcrClient` yalnızca kontrollü deneylerde izinli/sentetik veriler için kullanılır.
 - Dış sağlayıcılar yalnızca ortam değişkenleriyle (`BOOK_ANALYZER_EMBEDDER=evren`, `BOOK_ANALYZER_RERANKER=evren`, `BOOK_ANALYZER_LLM_PROVIDER=nvidia`) etkinleştirilir. API anahtarları yalnızca `.gitignore` içindeki `.env` dosyasından okunur.
 
 ### 3.2 Belge Bazlı Embedder Saklama (384 vs. 4096 Boyut Koruması)

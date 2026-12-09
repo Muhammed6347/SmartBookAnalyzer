@@ -42,6 +42,20 @@ Kayıtlar: [qa_comparison.csv](file:///c:/Projects/SmartBookAnalyzer/results/pro
   - `Q1` (Yerel `E5` + `qwen3:4b`): `AnsAcc=0.800`, `CorrRej=0.875`, `FalseRej=0.200`, `Unsup=0.111`, medyan `15.46 s`.
   - `Q2` (EVREN+Rerank + `qwen3:4b`): `AnsAcc=0.700`, `CorrRej=1.000`, `FalseRej=0.300`, `Unsup=0.000`, medyan `16.73 s`.
 
+### 2.3 İkinci OCR Motoru Karşılaştırması: Yerel Tesseract vs. EVREN OCR (`N = 12` Sentetik Sayfa)
+Betik: [ocr_provider_benchmark.py](file:///c:/Projects/SmartBookAnalyzer/experiments/ocr_provider_benchmark.py) — Yalnızca `experiments/pilot_dataset.py` tarafından üretilen 12 sentetik Türkçe sayfa (`normal`, `golgeli`, `egik`, `perspektif`) kullanılmış, gerçek telifli kitap sayfaları gönderilmemiştir (`error_count = 0`).
+
+Kayıtlar: [comparison.csv](file:///c:/Projects/SmartBookAnalyzer/results/ocr_provider_benchmark/comparison.csv), [by_condition.csv](file:///c:/Projects/SmartBookAnalyzer/results/ocr_provider_benchmark/by_condition.csv), [measurements.csv](file:///c:/Projects/SmartBookAnalyzer/results/ocr_provider_benchmark/measurements.csv), [protocol.json](file:///c:/Projects/SmartBookAnalyzer/results/ocr_provider_benchmark/protocol.json), [ocr_comparison.png](file:///c:/Projects/SmartBookAnalyzer/results/ocr_provider_benchmark/ocr_comparison.png)
+
+| Yöntem | Ham CER | Ham WER | Markdown `#` Hariç CER | Markdown `#` Hariç WER | Medyan Süre (ms) | Ortalama Süre (ms) |
+|---|---:|---:|---:|---:|---:|---:|
+| `tesseract_raw_psm3` | 0.258783 | 0.318096 | 0.258783 | 0.318096 | **794.04** | 1115.64 |
+| `tesseract_processed_auto_quality` | **0.000374** | **0.002725** | 0.000374 | 0.002725 | 992.89 | **997.77** |
+| `evren_dots_ocr` | 0.002991 | 0.011150 | **0.000000** | **0.000000** | 2674.94 | 2936.34 |
+| `evren_deepseek_ocr_2` | 0.007231 | 0.023051 | 0.001844 | 0.004237 | 1694.35 | 2030.81 |
+
+- **Bulgu:** Yerel `tesseract_processed_auto_quality` ön işlemeyle en düşük ham hatayı (`0.000374` CER) ve en düşük ortalama gecikmeyi (`997.77 ms`) sağladı. EVREN `dots-ocr` ise herhangi bir OpenCV ön işlemesi gerektirmeden gölge/eğik/perspektif koşullarında sıfır metin transkripsiyon hatası (`Markdown # Hariç CER = 0.0`) verdi; ham CER farkı yalnızca başlıklara Markdown `#` / `##` öneki eklemesinden kaynaklandı. Dış veri gönderimini önlemek için FastAPI yükleme hattı varsayılan olarak yerel Tesseract'ta bırakılmıştır.
+
 ---
 
 ## 3. Birleşik A / B / C / D Pilot Deneyi (`12` Sayfa, `24` Soru, ROUGE-1/2/L)
@@ -73,6 +87,6 @@ Kayıtlar: [abcd_summary.csv](file:///c:/Projects/SmartBookAnalyzer/results/abcd
 ---
 
 ## 4. Bilimsel Sınırlılıklar ve Açık İşler
-1. Gerçek kamera çekimi fiziksel sayfalarla (10–20 izinli sayfa, 20–30 soru) doğrulama henüz yapılmamıştır; mevcut çoklu sayfa A/B/C/D ölçümleri sentetik pilot veri setine dayanır.
-2. Tesseract dışında ikinci bir OCR motoruyla (ör. PaddleOCR) kontrollü CER/WER karşılaştırması henüz eklenmemiştir.
+1. Gerçek kamera çekimi fiziksel sayfalarla (10–20 izinli sayfa, 20–30 soru) doğrulama henüz yapılmamıştır; mevcut çoklu sayfa A/B/C/D ve OCR motor karşılaştırma ölçümleri sentetik pilot veri setine dayanır.
+2. EVREN VLM OCR (`dots-ocr`, `deepseek-ocr-2`) ile kontrollü CER/WER karşılaştırması tamamlanmıştır; ancak çift sütunlu karmaşık gerçek kitap düzenlerinde veya yerel GPU tabanlı PaddleOCR ile ek doğrulama ileride yapılabilir.
 3. Ne hiyerarşik RAG ne de katı doğrulama halüsinasyonları kesin olarak sıfıra indirir; amaç ölçülebilir hata oranlarını düşürmek ve yetersiz kanıtları şeffaf biçimde reddetmektir.

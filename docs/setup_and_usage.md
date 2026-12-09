@@ -120,5 +120,5 @@ Android emülatörü ana bilgisayardaki FastAPI sunucusuna varsayılan olarak `h
 
 ## 5. Testler
 
-- **Python:** `.\.venv\Scripts\python.exe -m pytest` (259 test)
+- **Python:** `.\.venv\Scripts\python.exe -m pytest` (265 test)
 - **Flutter:** `Set-Location mobile_app; flutter analyze; flutter test` (36 test + 1 canlı doküman testi isteğe bağlı)

@@ -12,6 +12,7 @@ import httpx
 DEFAULT_BASE_URL = "https://evren-llmapi.ssyz.org.tr/v1"
 DEFAULT_EMBEDDING_MODEL = "qwen3-embedding-8b"
 DEFAULT_RERANK_MODEL = "qwen3-reranker-8b"
+DEFAULT_OCR_MODEL = "deepseek-ocr-2"
 DEFAULT_BATCH_SIZE = 32
 DEFAULT_TIMEOUT = 60.0
 MIN_DIMENSIONS = 32
@@ -428,3 +429,127 @@ class EvrenReranker:
         if top_n is not None:
             parsed = parsed[:top_n]
         return parsed
+
+
+import base64
+from dataclasses import dataclass
+
+_SUPPORTED_OCR_SUFFIXES: dict[str, str] = {
+    ".png": "image/png",
+    ".jpg": "image/jpeg",
+    ".jpeg": "image/jpeg",
+    ".webp": "image/webp",
+}
+_ALLOWED_OCR_MIME_TYPES: frozenset[str] = frozenset(_SUPPORTED_OCR_SUFFIXES.values())
+
+
+@dataclass(frozen=True, slots=True)
+class OcrResult:
+    """Extracted text and optional page layout returned by EVREN /v1/ocr."""
+
+    model: str
+    text: str
+    pages: tuple[dict[str, Any], ...] = ()
+
+
+def _infer_image_mime_type(raw_bytes: bytes) -> str | None:
+    """Detect PNG, JPEG, or WEBP MIME type from magic bytes."""
+    if raw_bytes.startswith(b"\x89PNG\r\n\x1a\n"):
+        return "image/png"
+    if raw_bytes.startswith(b"\xff\xd8\xff"):
+        return "image/jpeg"
+    if len(raw_bytes) >= 12 and raw_bytes[:4] == b"RIFF" and raw_bytes[8:12] == b"WEBP":
+        return "image/webp"
+    return None
+
+
+class EvrenOcrClient:
+    """EVREN REST API OCR client targeting ``POST /v1/ocr``."""
+
+    def __init__(
+        self,
+        api_key: str | None = None,
+        *,
+        model: str = DEFAULT_OCR_MODEL,
+        base_url: str = DEFAULT_BASE_URL,
+        timeout: float = DEFAULT_TIMEOUT,
+        transport: httpx.BaseTransport | None = None,
+    ) -> None:
+        if not isinstance(model, str) or not model.strip():
+            raise ValueError("EVREN OCR modeli adı boş olamaz.")
+
+        self.model = model.strip()
+        self.base_url = _validate_base_url(base_url)
+        self.timeout = _validate_timeout(timeout)
+        self._api_key = _resolve_api_key(api_key)
+        self._client = _build_client(self._api_key, self.base_url, self.timeout, transport=transport)
+
+    def close(self) -> None:
+        """Close the underlying HTTP connection pool."""
+        self._client.close()
+
+    def __enter__(self) -> "EvrenOcrClient":
+        return self
+
+    def __exit__(self, *_: object) -> None:
+        self.close()
+
+    def recognize(
+        self,
+        image: Path | str | bytes,
+        *,
+        layout: bool = False,
+        mime_type: str | None = None,
+    ) -> OcrResult:
+        """Extract text from a page image via EVREN ``POST /v1/ocr``."""
+        if not isinstance(layout, bool):
+            raise ValueError("layout parametresi bool olmalıdır.")
+
+        if isinstance(image, (Path, str)):
+            path = Path(image)
+            if not path.exists():
+                raise FileNotFoundError(f"OCR görseli bulunamadı: {path}")
+            if not path.is_file():
+                raise ValueError(f"OCR yolu bir dosya olmalıdır: {path}")
+            raw_bytes = path.read_bytes()
+            inferred_mime = _SUPPORTED_OCR_SUFFIXES.get(path.suffix.lower()) or _infer_image_mime_type(raw_bytes)
+        elif isinstance(image, (bytes, bytearray)):
+            raw_bytes = bytes(image)
+            inferred_mime = _infer_image_mime_type(raw_bytes)
+        else:
+            raise TypeError("OCR girdisi dosya yolu (Path/str) veya bytes olmalıdır.")
+
+        if not raw_bytes:
+            raise ValueError("OCR görsel içeriği boş olamaz.")
+
+        resolved_mime = (mime_type or inferred_mime or "").strip().lower()
+        if resolved_mime not in _ALLOWED_OCR_MIME_TYPES:
+            raise ValueError(
+                "Desteklenmeyen görsel MIME türü. PNG, JPEG veya WEBP kullanın."
+            )
+
+        encoded = base64.b64encode(raw_bytes).decode("ascii")
+        payload: dict[str, Any] = {
+            "model": self.model,
+            "image": f"data:{resolved_mime};base64,{encoded}",
+            "layout": layout,
+        }
+        body = _request_json(self._client, "POST", "/ocr", "OCR", payload=payload)
+
+        raw_pages = body.get("pages")
+        if raw_pages is None:
+            pages: tuple[dict[str, Any], ...] = ()
+        elif isinstance(raw_pages, list) and all(isinstance(page, dict) for page in raw_pages):
+            pages = tuple(raw_pages)
+        else:
+            raise EvrenError("EVREN OCR yanıtında geçerli 'pages' listesi yok.")
+
+        raw_text = body.get("text")
+        if isinstance(raw_text, str):
+            text = raw_text
+        elif pages and all(isinstance(page.get("text"), str) for page in pages):
+            text = "\n".join(str(page["text"]) for page in pages)
+        else:
+            raise EvrenError("EVREN OCR yanıtında geçerli 'text' alanı yok.")
+
+        return OcrResult(model=self.model, text=text, pages=pages)

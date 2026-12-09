@@ -1,0 +1,5 @@
+method,pages_evaluated,error_count,mean_cer,micro_cer,mean_wer,micro_wer,mean_cer_markdown_stripped,mean_wer_markdown_stripped,mean_ms,median_ms,p95_ms
+tesseract_raw_psm3,12,0,0.258783,0.250592,0.318096,0.30593,0.258783,0.318096,1115.64,794.04,862.93
+tesseract_processed_auto_quality,12,0,0.000374,0.000364,0.002725,0.002695,0.000374,0.002725,997.77,992.89,1264.33
+evren_dots_ocr,12,0,0.002991,0.002914,0.01115,0.010782,0.0,0.0,2936.34,2674.94,4181.63
+evren_deepseek_ocr_2,12,0,0.007231,0.007285,0.023051,0.022911,0.001844,0.004237,2030.81,1694.35,3095.62

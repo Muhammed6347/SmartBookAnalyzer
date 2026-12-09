@@ -6,6 +6,8 @@ import numpy as np
 import pytest
 
 from experiments import ocr_benchmark as bench
+from experiments import ocr_provider_benchmark as prov_bench
+from experiments.pilot_dataset import PilotPage
 
 
 def test_five_variants_preserve_canvas_shape_and_leave_source_intact():
@@ -88,3 +90,61 @@ def test_synthetic_utf8_references_match_rendered_input(tmp_path, monkeypatch):
         reference = sample.image.parent / f"{sample.name}_reference.txt"
         assert reference.read_text(encoding="utf-8").rstrip() == sample.reference
         assert sample.reference in rendered
+
+
+def test_provider_benchmark_markdown_strip_and_scoring_keeps_raw_vs_diagnostic_separate():
+    page = PilotPage(
+        page=1,
+        chapter="Bölüm 1: Test",
+        heading="Alt Başlık",
+        paragraphs=("Merhaba dünya.",),
+        condition="normal",
+    )
+    row = prov_bench._score_ocr_output(
+        page,
+        "# Bölüm 1: Test\n## Alt Başlık\nMerhaba dünya.",
+        elapsed_ms=123.456,
+        method="evren_dots_ocr",
+    )
+    assert row["cer"] > 0.0
+    assert row["wer"] > 0.0
+    assert row["cer_markdown_stripped"] == pytest.approx(0.0)
+    assert row["wer_markdown_stripped"] == pytest.approx(0.0)
+    assert row["elapsed_ms"] == 123.46
+
+
+def test_provider_benchmark_summary_tracks_errors_without_faking_metrics():
+    page = PilotPage(
+        page=1,
+        chapter="Bölüm 1",
+        heading="Başlık",
+        paragraphs=("Deneme.",),
+        condition="normal",
+    )
+    ok_row = prov_bench._score_ocr_output(page, "Bölüm 1\nBaşlık\nDeneme.", 250.0, "evren_dots_ocr")
+    err_row = {
+        "method": "evren_dots_ocr",
+        "page": 2,
+        "condition": "golgeli",
+        "reference_chars": 20,
+        "reference_words": 3,
+        "char_edits": "",
+        "word_edits": "",
+        "cer": "",
+        "wer": "",
+        "cer_markdown_stripped": "",
+        "wer_markdown_stripped": "",
+        "elapsed_ms": 5000.0,
+        "error": "timeout",
+    }
+    summary = {row["method"]: row for row in prov_bench._summarize_overall([ok_row, err_row])}
+    dots = summary["evren_dots_ocr"]
+    assert dots["pages_evaluated"] == 1
+    assert dots["error_count"] == 1
+    assert dots["mean_cer"] == pytest.approx(0.0)
+    assert dots["median_ms"] == 250.0
+
+    raw = summary["tesseract_raw_psm3"]
+    assert raw["pages_evaluated"] == 0
+    assert raw["error_count"] == 0
+    assert raw["mean_cer"] == ""

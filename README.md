@@ -9,7 +9,7 @@ Türkçe fiziksel kitap sayfalarını görüntüden metne dönüştüren, doküm
 - **Türkçe OCR & Düzen Analizi:** Tesseract 5.5.3 (`tur`) ile ham/işlenmiş metin çıkarma, `auto_quality` görüntü kalitesi seçimi ve blok-paragraf-satır-başlık hiyerarşisi (`ocr.py`, `layout.py`, `quality_ocr.py`).
 - **Hiyerarşik RAG & Sağlayıcılar:** Düz ve üst-alt (parent-child) ChromaDB indeksleme; varsayılan yerel CPU `intfloat/multilingual-e5-small` + Ollama `qwen3:4b`, isteğe bağlı EVREN (`qwen3-embedding-8b`, `qwen3-reranker-8b`) ve NVIDIA NIM (`thinkingmachines/inkling-2-small`) desteği (`hierarchical_rag.py`, `evren.py`, `rerank_retrieval.py`, `llm.py`).
 - **Kaynaklı Soru-Cevap & Özetleme:** Birebir alıntı ve bağımsız kanıt denetimli QA (`qa.py`, `strict_grounding`), çok sayfalı kitaplar için aşamalı indirgemeli (*map-reduce*) kaynaklı özetleme (`summarization.py`, `grounded_summary.py`).
-- **Ölçüm & Deneyler:** CER, WER, ROUGE-1/2/L (`metrics.py`), sağlayıcı karşılaştırması ve birleşik A/B/C/D pilot deneyi (`experiments/`).
+- **Ölçüm & Deneyler:** CER, WER, ROUGE-1/2/L (`metrics.py`), Tesseract vs. EVREN OCR (`ocr_provider_benchmark.py`), sağlayıcı karşılaştırması ve birleşik A/B/C/D pilot deneyi (`experiments/`).
 - **Mobil Arayüz & API:** FastAPI (`src/book_analyzer/api.py`) ve Flutter Android uygulaması (`mobile_app/`).
 
 ---
@@ -41,5 +41,5 @@ Türkçe fiziksel kitap sayfalarını görüntüden metne dönüştüren, doküm
 - `src/book_analyzer/` — Ana Python paketi.
 - `mobile_app/` — Flutter Android uygulaması.
 - `experiments/` & `results/` — Tekrarlanabilir deney betikleri ve CSV/JSON/PNG kayıtları.
-- `tests/` — Python birim ve entegrasyon testleri (`259` test).
+- `tests/` — Python birim ve entegrasyon testleri (`265` test).
 - `data/` — Ham, işlenmiş ve referans veriler (Git dışında tutulur).

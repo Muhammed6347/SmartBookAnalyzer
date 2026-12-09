@@ -1,0 +1,23 @@
+{
+  "timestamp_utc": "2026-12-09T10:23:52.085853+00:00",
+  "dataset": "synthetic_pilot_12_pages",
+  "page_count": 12,
+  "conditions": [
+    "normal",
+    "golgeli",
+    "egik",
+    "perspektif"
+  ],
+  "methods": [
+    "tesseract_raw_psm3",
+    "tesseract_processed_auto_quality",
+    "evren_dots_ocr",
+    "evren_deepseek_ocr_2"
+  ],
+  "evren_base_url": "https://evren-llmapi.ssyz.org.tr/v1",
+  "timeout_seconds": 60.0,
+  "tesseract_cmd": "C:\\Program Files\\Tesseract-OCR\\tesseract.exe",
+  "python_version": "3.12.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "note": "Only synthetic pilot pages rendered by experiments.pilot_dataset were sent to EVREN /v1/ocr."
+}
