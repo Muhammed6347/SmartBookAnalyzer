@@ -1,0 +1,12 @@
+{
+  "model": "qwen3:4b",
+  "embedding": "intfloat/multilingual-e5-small",
+  "device": "cpu",
+  "num_ctx": 4096,
+  "num_predict": 512,
+  "think": false,
+  "temperature": 0,
+  "top_k": 3,
+  "context_words": 120,
+  "repeats": 1
+}

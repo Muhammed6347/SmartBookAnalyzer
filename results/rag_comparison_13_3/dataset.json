@@ -1,0 +1,451 @@
+{
+  "pages": [
+    {
+      "source": "Su Günlüğü",
+      "page": 1,
+      "chapter": "Bölüm 1",
+      "heading": "Yağmur kabı",
+      "paragraphs": [
+        "Yağmur ölçüm kabı her sabah saat sekizde boşaltılır."
+      ],
+      "length": "short"
+    },
+    {
+      "source": "Su Günlüğü",
+      "page": 2,
+      "chapter": "Bölüm 1",
+      "heading": "Tohum deneyi",
+      "paragraphs": [
+        "Mercimek tohumları çimlenme deneyi için nemli pamukta tutulur."
+      ],
+      "length": "short"
+    },
+    {
+      "source": "Su Günlüğü",
+      "page": 3,
+      "chapter": "Bölüm 2",
+      "heading": "Sulama",
+      "paragraphs": [
+        "Bahçedeki fideler gün batımında damla yöntemiyle sulanır."
+      ],
+      "length": "short"
+    },
+    {
+      "source": "Su Günlüğü",
+      "page": 4,
+      "chapter": "Bölüm 2",
+      "heading": "Su saklama",
+      "paragraphs": [
+        "Toplanan yağmur suyu ışık geçirmeyen kapalı depoda saklanır."
+      ],
+      "length": "short"
+    },
+    {
+      "source": "Atölye Defteri",
+      "page": 1,
+      "chapter": "Bölüm 1",
+      "heading": "Kâğıt uçak",
+      "paragraphs": [
+        "Geniş kanatlı kâğıt uçak otuz santimetre yüksekliğindeki çizgiden bırakılır.",
+        "Gözlemler aynı deftere tarih sırasıyla yazılır. Kullanılan araçlar işlemden önce kontrol edilir.",
+        "Çalışma sırasında hava durumu ve ortam koşulları da kaydedilir. Sonuçlar başka günlerin kayıtlarıyla karıştırılmaz."
+      ],
+      "length": "long"
+    },
+    {
+      "source": "Atölye Defteri",
+      "page": 2,
+      "chapter": "Bölüm 1",
+      "heading": "Kil kap",
+      "paragraphs": [
+        "Gözlemler aynı deftere tarih sırasıyla yazılır. Kullanılan araçlar işlemden önce kontrol edilir.",
+        "Kil kaplar çatlamamaları için gölgeli rafta yavaşça kurutulur.",
+        "Çalışma sırasında hava durumu ve ortam koşulları da kaydedilir. Sonuçlar başka günlerin kayıtlarıyla karıştırılmaz."
+      ],
+      "length": "long"
+    },
+    {
+      "source": "Atölye Defteri",
+      "page": 3,
+      "chapter": "Bölüm 2",
+      "heading": "Boya",
+      "paragraphs": [
+        "Gözlemler aynı deftere tarih sırasıyla yazılır. Kullanılan araçlar işlemden önce kontrol edilir.",
+        "Çalışma sırasında hava durumu ve ortam koşulları da kaydedilir. Sonuçlar başka günlerin kayıtlarıyla karıştırılmaz.",
+        "Doğal boya elde etmek için soğan kabukları yirmi dakika kaynatılır."
+      ],
+      "length": "long"
+    },
+    {
+      "source": "Atölye Defteri",
+      "page": 4,
+      "chapter": "Bölüm 2",
+      "heading": "Ölçüm",
+      "paragraphs": [
+        "Gözlemler aynı deftere tarih sırasıyla yazılır. Kullanılan araçlar işlemden önce kontrol edilir.",
+        "Çalışma sırasında hava durumu ve ortam koşulları da kaydedilir. Sonuçlar başka günlerin kayıtlarıyla karıştırılmaz.",
+        "Tahta çubuğun uzunluğu metal cetvelle milimetre biriminde ölçülür."
+      ],
+      "length": "long"
+    },
+    {
+      "source": "Kıyı Gözlemleri",
+      "page": 1,
+      "chapter": "Bölüm 1",
+      "heading": "Kuş sayımı",
+      "paragraphs": [
+        "Kıyıdaki kuş sayımı gün doğumundan hemen sonra yapılır.",
+        "Gözlemler aynı deftere tarih sırasıyla yazılır. Kullanılan araçlar işlemden önce kontrol edilir.",
+        "Çalışma sırasında hava durumu ve ortam koşulları da kaydedilir. Sonuçlar başka günlerin kayıtlarıyla karıştırılmaz.",
+        "Her işlem bitince malzemeler temizlenir ve yerlerine bırakılır. Yeni ölçüm öncesinde aynı yönergeler okunur.",
+        "Gözlemler aynı deftere tarih sırasıyla yazılır. Kullanılan araçlar işlemden önce kontrol edilir.",
+        "Çalışma sırasında hava durumu ve ortam koşulları da kaydedilir. Sonuçlar başka günlerin kayıtlarıyla karıştırılmaz."
+      ],
+      "length": "multi_section"
+    },
+    {
+      "source": "Kıyı Gözlemleri",
+      "page": 2,
+      "chapter": "Bölüm 1",
+      "heading": "Kum izleri",
+      "paragraphs": [
+        "Gözlemler aynı deftere tarih sırasıyla yazılır. Kullanılan araçlar işlemden önce kontrol edilir.",
+        "Kumdaki yengeç izleri akşam yükselen dalgalarla silinir.",
+        "Çalışma sırasında hava durumu ve ortam koşulları da kaydedilir. Sonuçlar başka günlerin kayıtlarıyla karıştırılmaz.",
+        "Her işlem bitince malzemeler temizlenir ve yerlerine bırakılır. Yeni ölçüm öncesinde aynı yönergeler okunur.",
+        "Gözlemler aynı deftere tarih sırasıyla yazılır. Kullanılan araçlar işlemden önce kontrol edilir.",
+        "Çalışma sırasında hava durumu ve ortam koşulları da kaydedilir. Sonuçlar başka günlerin kayıtlarıyla karıştırılmaz."
+      ],
+      "length": "multi_section"
+    },
+    {
+      "source": "Kıyı Gözlemleri",
+      "page": 3,
+      "chapter": "Bölüm 2",
+      "heading": "Rüzgâr",
+      "paragraphs": [
+        "Gözlemler aynı deftere tarih sırasıyla yazılır. Kullanılan araçlar işlemden önce kontrol edilir.",
+        "Çalışma sırasında hava durumu ve ortam koşulları da kaydedilir. Sonuçlar başka günlerin kayıtlarıyla karıştırılmaz.",
+        "Rüzgâr yönü kırmızı kumaş şeridin uzandığı yöne bakılarak belirlenir.",
+        "Her işlem bitince malzemeler temizlenir ve yerlerine bırakılır. Yeni ölçüm öncesinde aynı yönergeler okunur.",
+        "Gözlemler aynı deftere tarih sırasıyla yazılır. Kullanılan araçlar işlemden önce kontrol edilir.",
+        "Çalışma sırasında hava durumu ve ortam koşulları da kaydedilir. Sonuçlar başka günlerin kayıtlarıyla karıştırılmaz."
+      ],
+      "length": "multi_section"
+    },
+    {
+      "source": "Kıyı Gözlemleri",
+      "page": 4,
+      "chapter": "Bölüm 2",
+      "heading": "Tuz deneyi",
+      "paragraphs": [
+        "Gözlemler aynı deftere tarih sırasıyla yazılır. Kullanılan araçlar işlemden önce kontrol edilir.",
+        "Çalışma sırasında hava durumu ve ortam koşulları da kaydedilir. Sonuçlar başka günlerin kayıtlarıyla karıştırılmaz.",
+        "Her işlem bitince malzemeler temizlenir ve yerlerine bırakılır. Yeni ölçüm öncesinde aynı yönergeler okunur.",
+        "Deniz suyu buharlaştığında cam tabağın üzerinde tuz kristalleri kalır.",
+        "Gözlemler aynı deftere tarih sırasıyla yazılır. Kullanılan araçlar işlemden önce kontrol edilir.",
+        "Çalışma sırasında hava durumu ve ortam koşulları da kaydedilir. Sonuçlar başka günlerin kayıtlarıyla karıştırılmaz."
+      ],
+      "length": "multi_section"
+    }
+  ],
+  "questions": [
+    {
+      "id": "q01",
+      "kind": "detail",
+      "question": "Yağmur kabı ne zaman boşaltılır?",
+      "answers": [
+        {
+          "source": "Su Günlüğü",
+          "page": 1,
+          "quote": "Yağmur ölçüm kabı her sabah saat sekizde boşaltılır."
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "kind": "detail",
+      "question": "Mercimek tohumları hangi ortamda tutulur?",
+      "answers": [
+        {
+          "source": "Su Günlüğü",
+          "page": 2,
+          "quote": "Mercimek tohumları çimlenme deneyi için nemli pamukta tutulur."
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "kind": "detail",
+      "question": "Fideler ne zaman ve hangi yöntemle sulanır?",
+      "answers": [
+        {
+          "source": "Su Günlüğü",
+          "page": 3,
+          "quote": "Bahçedeki fideler gün batımında damla yöntemiyle sulanır."
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "kind": "detail",
+      "question": "Yağmur suyu nasıl bir depoda saklanır?",
+      "answers": [
+        {
+          "source": "Su Günlüğü",
+          "page": 4,
+          "quote": "Toplanan yağmur suyu ışık geçirmeyen kapalı depoda saklanır."
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "kind": "cross_section",
+      "question": "Su Günlüğü belgesinde yağmur kabı ve su saklama için verilen bilgileri birlikte belirt.",
+      "answers": [
+        {
+          "source": "Su Günlüğü",
+          "page": 1,
+          "quote": "Yağmur ölçüm kabı her sabah saat sekizde boşaltılır."
+        },
+        {
+          "source": "Su Günlüğü",
+          "page": 4,
+          "quote": "Toplanan yağmur suyu ışık geçirmeyen kapalı depoda saklanır."
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "kind": "cross_section",
+      "question": "Su Günlüğü belgesinde tohum deneyi ve sulama için verilen bilgileri birlikte belirt.",
+      "answers": [
+        {
+          "source": "Su Günlüğü",
+          "page": 2,
+          "quote": "Mercimek tohumları çimlenme deneyi için nemli pamukta tutulur."
+        },
+        {
+          "source": "Su Günlüğü",
+          "page": 3,
+          "quote": "Bahçedeki fideler gün batımında damla yöntemiyle sulanır."
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "kind": "overview",
+      "question": "Su Günlüğü belgesinin ilk ve son bölümündeki uygulamaları anlat.",
+      "answers": [
+        {
+          "source": "Su Günlüğü",
+          "page": 1,
+          "quote": "Yağmur ölçüm kabı her sabah saat sekizde boşaltılır."
+        },
+        {
+          "source": "Su Günlüğü",
+          "page": 4,
+          "quote": "Toplanan yağmur suyu ışık geçirmeyen kapalı depoda saklanır."
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "kind": "detail",
+      "question": "Geniş kanatlı uçak hangi yükseklikten bırakılır?",
+      "answers": [
+        {
+          "source": "Atölye Defteri",
+          "page": 1,
+          "quote": "Geniş kanatlı kâğıt uçak otuz santimetre yüksekliğindeki çizgiden bırakılır."
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "kind": "detail",
+      "question": "Kil kaplar neden gölgeli rafta kurutulur?",
+      "answers": [
+        {
+          "source": "Atölye Defteri",
+          "page": 2,
+          "quote": "Kil kaplar çatlamamaları için gölgeli rafta yavaşça kurutulur."
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "kind": "detail",
+      "question": "Boya için soğan kabukları kaç dakika kaynatılır?",
+      "answers": [
+        {
+          "source": "Atölye Defteri",
+          "page": 3,
+          "quote": "Doğal boya elde etmek için soğan kabukları yirmi dakika kaynatılır."
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "kind": "detail",
+      "question": "Tahta çubuk hangi araçla ve birimle ölçülür?",
+      "answers": [
+        {
+          "source": "Atölye Defteri",
+          "page": 4,
+          "quote": "Tahta çubuğun uzunluğu metal cetvelle milimetre biriminde ölçülür."
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "kind": "cross_section",
+      "question": "Atölye Defteri belgesinde kâğıt uçak ve ölçüm için verilen bilgileri birlikte belirt.",
+      "answers": [
+        {
+          "source": "Atölye Defteri",
+          "page": 1,
+          "quote": "Geniş kanatlı kâğıt uçak otuz santimetre yüksekliğindeki çizgiden bırakılır."
+        },
+        {
+          "source": "Atölye Defteri",
+          "page": 4,
+          "quote": "Tahta çubuğun uzunluğu metal cetvelle milimetre biriminde ölçülür."
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "kind": "cross_section",
+      "question": "Atölye Defteri belgesinde kil kap ve boya için verilen bilgileri birlikte belirt.",
+      "answers": [
+        {
+          "source": "Atölye Defteri",
+          "page": 2,
+          "quote": "Kil kaplar çatlamamaları için gölgeli rafta yavaşça kurutulur."
+        },
+        {
+          "source": "Atölye Defteri",
+          "page": 3,
+          "quote": "Doğal boya elde etmek için soğan kabukları yirmi dakika kaynatılır."
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "kind": "overview",
+      "question": "Atölye Defteri belgesinin ilk ve son bölümündeki uygulamaları anlat.",
+      "answers": [
+        {
+          "source": "Atölye Defteri",
+          "page": 1,
+          "quote": "Geniş kanatlı kâğıt uçak otuz santimetre yüksekliğindeki çizgiden bırakılır."
+        },
+        {
+          "source": "Atölye Defteri",
+          "page": 4,
+          "quote": "Tahta çubuğun uzunluğu metal cetvelle milimetre biriminde ölçülür."
+        }
+      ]
+    },
+    {
+      "id": "q15",
+      "kind": "detail",
+      "question": "Kıyıdaki kuş sayımı ne zaman yapılır?",
+      "answers": [
+        {
+          "source": "Kıyı Gözlemleri",
+          "page": 1,
+          "quote": "Kıyıdaki kuş sayımı gün doğumundan hemen sonra yapılır."
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "kind": "detail",
+      "question": "Kumdaki yengeç izleri nasıl silinir?",
+      "answers": [
+        {
+          "source": "Kıyı Gözlemleri",
+          "page": 2,
+          "quote": "Kumdaki yengeç izleri akşam yükselen dalgalarla silinir."
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "kind": "detail",
+      "question": "Rüzgâr yönü hangi işaretle belirlenir?",
+      "answers": [
+        {
+          "source": "Kıyı Gözlemleri",
+          "page": 3,
+          "quote": "Rüzgâr yönü kırmızı kumaş şeridin uzandığı yöne bakılarak belirlenir."
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "kind": "detail",
+      "question": "Deniz suyu buharlaşınca ne kalır?",
+      "answers": [
+        {
+          "source": "Kıyı Gözlemleri",
+          "page": 4,
+          "quote": "Deniz suyu buharlaştığında cam tabağın üzerinde tuz kristalleri kalır."
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "kind": "cross_section",
+      "question": "Kıyı Gözlemleri belgesinde kuş sayımı ve tuz deneyi için verilen bilgileri birlikte belirt.",
+      "answers": [
+        {
+          "source": "Kıyı Gözlemleri",
+          "page": 1,
+          "quote": "Kıyıdaki kuş sayımı gün doğumundan hemen sonra yapılır."
+        },
+        {
+          "source": "Kıyı Gözlemleri",
+          "page": 4,
+          "quote": "Deniz suyu buharlaştığında cam tabağın üzerinde tuz kristalleri kalır."
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "kind": "cross_section",
+      "question": "Kıyı Gözlemleri belgesinde kum izleri ve rüzgâr için verilen bilgileri birlikte belirt.",
+      "answers": [
+        {
+          "source": "Kıyı Gözlemleri",
+          "page": 2,
+          "quote": "Kumdaki yengeç izleri akşam yükselen dalgalarla silinir."
+        },
+        {
+          "source": "Kıyı Gözlemleri",
+          "page": 3,
+          "quote": "Rüzgâr yönü kırmızı kumaş şeridin uzandığı yöne bakılarak belirlenir."
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "kind": "overview",
+      "question": "Kıyı Gözlemleri belgesinin ilk ve son bölümündeki uygulamaları anlat.",
+      "answers": [
+        {
+          "source": "Kıyı Gözlemleri",
+          "page": 1,
+          "quote": "Kıyıdaki kuş sayımı gün doğumundan hemen sonra yapılır."
+        },
+        {
+          "source": "Kıyı Gözlemleri",
+          "page": 4,
+          "quote": "Deniz suyu buharlaştığında cam tabağın üzerinde tuz kristalleri kalır."
+        }
+      ]
+    }
+  ]
+}

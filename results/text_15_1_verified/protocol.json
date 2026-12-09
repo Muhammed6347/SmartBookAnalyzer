@@ -1,0 +1,29 @@
+{
+  "embedding": "intfloat/multilingual-e5-small",
+  "device": "cpu",
+  "download": false,
+  "llm_calls": 0,
+  "ocr_calls": 0,
+  "top_k": 3,
+  "context_tokens": 128,
+  "baseline": "original hierarchy, word size=32 overlap=6",
+  "candidate": "NFC + conservative wrap handling, 128 E5 input tokens, 1 sentence overlap",
+  "retrieval": "shared passage-level cosine ranking and fit_context word-boundary budget",
+  "real_labels": [
+    [
+      "accident",
+      "Anlatıcının başına hangi kaza gelmiştir?",
+      0,
+      137,
+      193
+    ],
+    [
+      "direction",
+      "Öğretmeni anlatıcıyla nereye doğru yürüdü?",
+      5,
+      63,
+      127
+    ]
+  ],
+  "repeats": 1
+}

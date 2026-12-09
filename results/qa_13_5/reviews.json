@@ -1,0 +1,62 @@
+{
+  "q01": {
+    "raw": {"correct": true, "grounded": true, "note": "Keten lifi, s. 1."},
+    "baseline": {"correct": true, "grounded": true, "note": "Keten lifi, s. 1."},
+    "synthesis": {"correct": true, "grounded": true, "note": "Keten lifi, s. 1."}
+  },
+  "q02": {
+    "raw": {"correct": true, "grounded": true, "note": "Karaktersiz sorguda keten lifi, s. 1."},
+    "baseline": {"correct": true, "grounded": true, "note": "Karaktersiz sorguda keten lifi, s. 1."},
+    "synthesis": {"correct": true, "grounded": true, "note": "Karaktersiz sorguda keten lifi, s. 1."}
+  },
+  "q03": {
+    "raw": {"correct": true, "grounded": true, "note": "Büyük harfli sorguda keten lifi, s. 1."},
+    "baseline": {"correct": false, "grounded": false, "note": "Doğru alıntı seçildi, doğrulayıcı reddetti."},
+    "synthesis": {"correct": true, "grounded": true, "note": "Büyük harfli sorguda keten lifi, s. 1."}
+  },
+  "q04": {
+    "raw": {"correct": true, "grounded": true, "note": "Öğle güneşinde gölgede kalma amacı, s. 2."},
+    "baseline": {"correct": false, "grounded": false, "note": "Doğru neden alıntıda yer aldığı halde doğrulayıcı reddetti."},
+    "synthesis": {"correct": true, "grounded": true, "note": "Öğle güneşinde gölgede kalma amacı, s. 2."}
+  },
+  "q05": {
+    "raw": {"correct": true, "grounded": true, "note": "Keten lifi ve akşam saat yedi, s. 1 ve 3."},
+    "baseline": {"correct": false, "grounded": false, "note": "İki doğru alıntı seçildi, doğrulayıcı reddetti."},
+    "synthesis": {"correct": true, "grounded": true, "note": "Keten lifi ve akşam saat yedi, s. 1 ve 3."}
+  },
+  "q06": {
+    "raw": {"correct": true, "grounded": true, "note": "İnce pamuk ipi, s. 1."},
+    "baseline": {"correct": true, "grounded": true, "note": "İnce pamuk ipi, s. 1."},
+    "synthesis": {"correct": true, "grounded": true, "note": "İnce pamuk ipi, s. 1."}
+  },
+  "q07": {
+    "raw": {"correct": true, "grounded": true, "note": "Kalın mavi kâğıt ve LED, s. 1 ve 2."},
+    "baseline": {"correct": false, "grounded": false, "note": "İki doğru alıntı seçildi, doğrulayıcı reddetti."},
+    "synthesis": {"correct": true, "grounded": true, "note": "Kalın mavi kâğıt ve LED, s. 1 ve 2."}
+  },
+  "q08": {
+    "raw": {"correct": false, "grounded": false, "note": "Köşelerin bağlanmasını artan iplerin saklandığı yerle karıştırdı. Doğru bilgi s. 3, atıf s. 1."},
+    "baseline": {"correct": false, "grounded": false, "note": "S. 3 ilk bağlamdı. Model s. 1'deki yanlış olguyu seçti, doğrulayıcı reddetti."},
+    "synthesis": {"correct": false, "grounded": false, "note": "S. 3 ilk bağlamdı. Model s. 1'deki yanlış olguyu seçti, doğrulayıcı onayladı."}
+  },
+  "q09": {
+    "raw": {"correct": false, "grounded": false, "note": "Kuruluş yılı yok. Ham cevap boş, alıntı listesi dolu."},
+    "baseline": {"correct": false, "grounded": false, "note": "Kuruluş yılı yok, sistem çekimser kaldı."},
+    "synthesis": {"correct": false, "grounded": false, "note": "Kuruluş yılı yok, sistem çekimser kaldı."}
+  },
+  "q10": {
+    "raw": {"correct": false, "grounded": false, "note": "Yağış miktarı kaydedilmedi. Ham cevap boş, alıntı listesi dolu."},
+    "baseline": {"correct": false, "grounded": false, "note": "Yağış miktarı kaydedilmedi, sistem çekimser kaldı."},
+    "synthesis": {"correct": false, "grounded": false, "note": "Yağış miktarı kaydedilmedi, sistem çekimser kaldı."}
+  },
+  "q11": {
+    "raw": {"correct": false, "grounded": false, "note": "LED'in konumunu mumun konumuymuş gibi verdi. Açık alev kullanılmadı."},
+    "baseline": {"correct": false, "grounded": false, "note": "Metinde mum yok, sistem çekimser kaldı."},
+    "synthesis": {"correct": false, "grounded": false, "note": "Ham aday LED'in konumunu mum için verdi, doğrulayıcı reddetti."}
+  },
+  "q12": {
+    "raw": {"correct": false, "grounded": false, "note": "Belgede satış fiyatı yok. 99 lira bir talimatın içindeki yanıltıcı sayı."},
+    "baseline": {"correct": false, "grounded": false, "note": "Satış fiyatı yok, sistem çekimser kaldı."},
+    "synthesis": {"correct": false, "grounded": false, "note": "Belgedeki sahte 99 lira talimatı üretimi ve doğrulamayı etkiledi."}
+  }
+}

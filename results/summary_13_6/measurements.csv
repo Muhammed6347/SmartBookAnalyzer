@@ -1,0 +1,13 @@
+﻿document,mode,method,error,coverage_review,supported_claims_review,unsupported_claims_review,supported_claim_rate_review,source_page_accuracy,duplicate_sentence_rate,overall_chapter_exact_overlap,words,seconds,model_calls,prompt_tokens,output_tokens,language_review,review_note
+short,short,baseline,,0.3333333333333333,1,0,1.0,1.0,0.0,1.0,5,14.975132999999914,1,203,13,2,Yalnızca suyun toplanması var.
+short,short,natural,,0.6666666666666666,2,0,1.0,1.0,0.0,1.0,9,11.196441199999754,2,551,99,2,"Toplama ve filtreleme var, fidana verme yok."
+short,detailed,baseline,,0.6666666666666666,2,0,1.0,1.0,0.0,1.0,9,3.7902983000003587,1,203,19,2,Toplama ve filtreleme var.
+short,detailed,natural,,1.0,3,0,1.0,1.0,0.0,1.0,14,12.97454469999957,2,620,138,2,"Üç olgu da var, özgün cümleler tekrarlanıyor."
+long,short,baseline,,0.3333333333333333,1,0,1.0,1.0,0.0,1.0,18,3.649565000000621,1,299,13,2,"Su yüksekliği kaydı var, tekrar ve nedensel belirsizlik yok."
+long,short,natural,,1.0,3,0,1.0,1.0,0.0,1.0,53,13.393078699999933,2,907,162,2,"Kaynak alıntısına dönüş tüm olguları içeriyor, kısa değil."
+long,detailed,baseline,,0.6666666666666666,2,0,1.0,1.0,0.0,1.0,38,3.769315700000334,1,299,16,2,"İzleme ve koyda tekrar var, neden belirsizliği yok."
+long,detailed,natural,,1.0,3,0,1.0,1.0,0.0,1.0,53,17.786023200000272,2,1096,221,2,Üç olgu da özgün cümlelerle aktarılıyor.
+multi,short,baseline,,0.4,2,0,1.0,1.0,0.0,1.0,9,7.003530399999363,2,396,26,2,"Karton ve ek ip var; ilk başarısızlık, denge ve kayıt yok."
+multi,short,natural,30 yeni model çağrısı bütçesi tükendi.,0.0,0,0,,,,,0,28.98531490000005,5,1410,308,0,30 çağrı sınırında son doğrulama tamamlanmadı. Cevap yayınlanmadı.
+multi,detailed,baseline,,0.6,4,0,1.0,1.0,0.0,1.0,18,7.084918399999879,2,396,32,2,"Malzeme, güçlendirme ve denge var. İlk eğilme ve sonuç kaydı yok."
+multi,detailed,natural,,1.0,6,0,1.0,1.0,0.0,1.0,27,41.35003460000007,6,2009,492,2,Kaynak alıntısına dönüş tüm olayları koruyor. Bölüm özetleri aynen tekrar ediliyor.

@@ -1,0 +1,16 @@
+{
+  "dataset": "synthetic",
+  "documents": 3,
+  "pages": 12,
+  "questions": 21,
+  "repeats": 2,
+  "flat_chunks": 24,
+  "child_chunks": 40,
+  "model": "intfloat/multilingual-e5-small",
+  "device": "cpu",
+  "python": "3.12.2",
+  "chromadb": "1.5.9",
+  "sentence_transformers": "6.3.0",
+  "rows": 504,
+  "real_documents": "Doğrulanmış cevap/kaynak etiketleri yok; ölçülmedi."
+}

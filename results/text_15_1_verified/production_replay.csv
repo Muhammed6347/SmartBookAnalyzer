@@ -1,0 +1,5 @@
+﻿document_id,question_id,evidence_present,context_words
+095a10bf-c663-4082-9a87-1d1cb5f42fce,accident,True,120
+095a10bf-c663-4082-9a87-1d1cb5f42fce,direction,True,120
+aaa8cb11-4a71-4ded-a353-9c0aadd50bd7,accident,True,120
+aaa8cb11-4a71-4ded-a353-9c0aadd50bd7,direction,True,120

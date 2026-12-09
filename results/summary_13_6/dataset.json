@@ -1,0 +1,49 @@
+[
+  {
+    "id": "short",
+    "chapters": [
+      [
+        "Yağmur suyu çatıdaki oluktan toplandı. Su bez filtreden geçirildi. Süzülen su bahçedeki fidana verildi."
+      ]
+    ],
+    "reference": "Çatıdan toplanan yağmur suyu bezle süzülüp bahçedeki fidana verildi.",
+    "facts": [
+      "çatıdan toplama",
+      "bez filtre",
+      "fidana verme"
+    ]
+  },
+  {
+    "id": "long",
+    "chapters": [
+      [
+        "Gözlem ekibi kıyıdaki sazlığın yanına ahşap bir ölçüm çubuğu yerleştirdi ve her sabah su yüksekliğini aynı noktadan kaydetti. Rüzgârın güçlü estiği günlerde dalgalar okumayı zorlaştırdığı için ekip ölçümü korunaklı küçük koyda tekrarladı ve iki kaydı defterde ayrı tuttu. Haftanın sonunda ölçümlerin değiştiği görüldü, ancak yağış kaydı bulunmadığından değişimin sebebi hakkında bir sonuç çıkarılmadı."
+      ]
+    ],
+    "reference": "Ekip sazlıkta su yüksekliğini izledi. Rüzgârlı günlerde koyda ek ölçüm yaptı. Yağış verisi olmadan değişimin nedenini belirlemedi.",
+    "facts": [
+      "su yüksekliği",
+      "koyda tekrar",
+      "neden belirsiz"
+    ]
+  },
+  {
+    "id": "multi",
+    "chapters": [
+      [
+        "Karton parçaları kare biçiminde kesildi. Kareler pamuk ipiyle bağlandı. İlk denemede yapı yana eğildi."
+      ],
+      [
+        "Bağlantılara ek ip takıldı. İkinci denemede yapı dengede kaldı. Sonuçlar çizim defterine işlendi."
+      ]
+    ],
+    "reference": "İple bağlanan karton yapı ilk denemede eğildi. Bağlantılar güçlendirildikten sonra dengede kaldı ve sonuçlar kaydedildi.",
+    "facts": [
+      "karton ve ip",
+      "ilk eğilme",
+      "ek ip",
+      "denge",
+      "kayıt"
+    ]
+  }
+]

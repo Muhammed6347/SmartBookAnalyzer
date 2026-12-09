@@ -1,0 +1,4 @@
+﻿split,method,runs,coverage,duplicate_rate,whole_sentence_rate,source_accuracy,seconds
+reused,algorithmic,6,0.6777777777777778,0.0,1.0,1.0,0.001063249999939823
+reused,archived_baseline,6,0.4666666666666667,0.0,1.0,1.0,6.712126800000078
+independent,algorithmic,4,0.6,0.0,1.0,1.0,0.0009221999996498198

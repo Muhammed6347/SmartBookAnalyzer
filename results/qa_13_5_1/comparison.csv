@@ -1,0 +1,6 @@
+﻿method,questions,answerable,unanswerable,answered,errors,answer_accuracy,source_accuracy,unsupported_answer_rate,correct_rejection_rate,false_rejection_rate,mean_seconds,median_seconds,mean_context_words,mean_prompt_tokens,mean_output_tokens,split,latency_scope
+baseline,12,8,4,3,0,0.375,0.375,0.0,1.0,0.625,9.27495699166665,8.915612649999957,44,759.9166666666666,83.08333333333333,regression,archived_end_to_end
+strict,12,8,4,7,0,0.875,0.875,0.0,1.0,0.125,7.10236304999997,7.235296499999777,44,834.6666666666666,214.91666666666666,regression,verifier_only
+synthesis,12,8,4,9,0,0.875,0.875,0.2222222222222222,0.75,0.0,11.538010550000044,10.73445525000011,44,840.0833333333334,140.66666666666666,regression,archived_end_to_end
+baseline,6,2,4,2,0,1.0,1.0,0.0,1.0,0.0,8.745093383333293,8.567316799999844,8.166666666666666,564.3333333333334,84,independent,end_to_end
+strict,6,2,4,1,0,0.5,0.5,0.0,1.0,0.5,10.811095049999949,11.800505449999946,8.166666666666666,637,161.33333333333334,independent,end_to_end

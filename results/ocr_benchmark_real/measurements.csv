@@ -1,0 +1,15 @@
+sample,condition,method,psm,repeat,status,crop_used,reference_characters,reference_words,character_edits,word_edits,cer,wer,elapsed_ms,error
+real_page_01,fotograf,raw_psm3,3,1,ok,,1033,146,62,23,0.060019361084220714,0.15753424657534246,1241.5704999584705,
+real_page_01,fotograf,gray_psm3,3,1,ok,,1033,146,35,16,0.03388189738625363,0.1095890410958904,1042.2924999147654,
+real_page_01,fotograf,binary_psm3,3,1,ok,,1033,146,704,115,0.6815101645692159,0.7876712328767124,668.2255999185145,
+real_page_01,fotograf,gray_psm6,6,1,ok,,1033,146,17,10,0.016456921587608905,0.0684931506849315,975.3940000664443,
+real_page_01,fotograf,single_column_gray,6,1,ok,False,1033,146,17,10,0.016456921587608905,0.0684931506849315,1873.9750001113862,
+real_page_01,fotograf,rectified_raw_psm3,3,1,no_corners,,1033,146,,,,,19.87720001488924,Uygun sayfa sınırı bulunamadı. Dört köşenin görünür olduğu bir fotoğraf kullanın.
+real_page_01,fotograf,rectified_single_column_gray,6,1,no_corners,,1033,146,,,,,17.220200039446354,Uygun sayfa sınırı bulunamadı. Dört köşenin görünür olduğu bir fotoğraf kullanın.
+real_page_01,fotograf,gray_psm3,3,2,ok,,1033,146,35,16,0.03388189738625363,0.1095890410958904,868.3712999336421,
+real_page_01,fotograf,binary_psm3,3,2,ok,,1033,146,704,115,0.6815101645692159,0.7876712328767124,560.134399915114,
+real_page_01,fotograf,gray_psm6,6,2,ok,,1033,146,17,10,0.016456921587608905,0.0684931506849315,799.7602999676019,
+real_page_01,fotograf,single_column_gray,6,2,ok,False,1033,146,17,10,0.016456921587608905,0.0684931506849315,1585.3154000360519,
+real_page_01,fotograf,rectified_raw_psm3,3,2,no_corners,,1033,146,,,,,17.194699961692095,Uygun sayfa sınırı bulunamadı. Dört köşenin görünür olduğu bir fotoğraf kullanın.
+real_page_01,fotograf,rectified_single_column_gray,6,2,no_corners,,1033,146,,,,,16.82060002349317,Uygun sayfa sınırı bulunamadı. Dört köşenin görünür olduğu bir fotoğraf kullanın.
+real_page_01,fotograf,raw_psm3,3,2,ok,,1033,146,62,23,0.060019361084220714,0.15753424657534246,1291.1539000924677,

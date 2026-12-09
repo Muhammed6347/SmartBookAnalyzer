@@ -1,0 +1,780 @@
+[
+  {
+    "document": "short",
+    "mode": "short",
+    "summary": {
+      "book": {
+        "id": "book",
+        "parent_id": null,
+        "kind": "book",
+        "text": "short",
+        "source": "short",
+        "page": null,
+        "ocr_confidence": null,
+        "ocr_spans": []
+      },
+      "chapters": [
+        {
+          "chapter": {
+            "id": "c1",
+            "parent_id": "book",
+            "kind": "chapter",
+            "text": "Bölüm 1",
+            "source": "short",
+            "page": 1,
+            "ocr_confidence": null,
+            "ocr_spans": []
+          },
+          "excerpts": [
+            {
+              "text": "Yağmur suyu çatıdaki oluktan toplandı.",
+              "source": "short",
+              "page": 1,
+              "paragraph_id": "p1_0"
+            },
+            {
+              "text": "Süzülen su bahçedeki fidana verildi.",
+              "source": "short",
+              "page": 1,
+              "paragraph_id": "p1_0"
+            }
+          ]
+        }
+      ],
+      "excerpts": [
+        {
+          "text": "Süzülen su bahçedeki fidana verildi.",
+          "source": "short",
+          "page": 1,
+          "paragraph_id": "p1_0"
+        }
+      ],
+      "discarded_excerpts": 0
+    }
+  },
+  {
+    "document": "short",
+    "mode": "detailed",
+    "summary": {
+      "book": {
+        "id": "book",
+        "parent_id": null,
+        "kind": "book",
+        "text": "short",
+        "source": "short",
+        "page": null,
+        "ocr_confidence": null,
+        "ocr_spans": []
+      },
+      "chapters": [
+        {
+          "chapter": {
+            "id": "c1",
+            "parent_id": "book",
+            "kind": "chapter",
+            "text": "Bölüm 1",
+            "source": "short",
+            "page": 1,
+            "ocr_confidence": null,
+            "ocr_spans": []
+          },
+          "excerpts": [
+            {
+              "text": "Yağmur suyu çatıdaki oluktan toplandı.",
+              "source": "short",
+              "page": 1,
+              "paragraph_id": "p1_0"
+            },
+            {
+              "text": "Su bez filtreden geçirildi.",
+              "source": "short",
+              "page": 1,
+              "paragraph_id": "p1_0"
+            },
+            {
+              "text": "Süzülen su bahçedeki fidana verildi.",
+              "source": "short",
+              "page": 1,
+              "paragraph_id": "p1_0"
+            }
+          ]
+        }
+      ],
+      "excerpts": [
+        {
+          "text": "Yağmur suyu çatıdaki oluktan toplandı.",
+          "source": "short",
+          "page": 1,
+          "paragraph_id": "p1_0"
+        },
+        {
+          "text": "Su bez filtreden geçirildi.",
+          "source": "short",
+          "page": 1,
+          "paragraph_id": "p1_0"
+        },
+        {
+          "text": "Süzülen su bahçedeki fidana verildi.",
+          "source": "short",
+          "page": 1,
+          "paragraph_id": "p1_0"
+        }
+      ],
+      "discarded_excerpts": 0
+    }
+  },
+  {
+    "document": "long",
+    "mode": "short",
+    "summary": {
+      "book": {
+        "id": "book",
+        "parent_id": null,
+        "kind": "book",
+        "text": "long",
+        "source": "long",
+        "page": null,
+        "ocr_confidence": null,
+        "ocr_spans": []
+      },
+      "chapters": [
+        {
+          "chapter": {
+            "id": "c1",
+            "parent_id": "book",
+            "kind": "chapter",
+            "text": "Bölüm 1",
+            "source": "long",
+            "page": 1,
+            "ocr_confidence": null,
+            "ocr_spans": []
+          },
+          "excerpts": [
+            {
+              "text": "Gözlem ekibi kıyıdaki sazlığın yanına ahşap bir ölçüm çubuğu yerleştirdi ve her sabah su yüksekliğini aynı noktadan kaydetti.",
+              "source": "long",
+              "page": 1,
+              "paragraph_id": "p1_0"
+            },
+            {
+              "text": "Haftanın sonunda ölçümlerin değiştiği görüldü, ancak yağış kaydı bulunmadığından değişimin sebebi hakkında bir sonuç çıkarılmadı.",
+              "source": "long",
+              "page": 1,
+              "paragraph_id": "p1_0"
+            }
+          ]
+        }
+      ],
+      "excerpts": [
+        {
+          "text": "Haftanın sonunda ölçümlerin değiştiği görüldü, ancak yağış kaydı bulunmadığından değişimin sebebi hakkında bir sonuç çıkarılmadı.",
+          "source": "long",
+          "page": 1,
+          "paragraph_id": "p1_0"
+        }
+      ],
+      "discarded_excerpts": 0
+    }
+  },
+  {
+    "document": "long",
+    "mode": "detailed",
+    "summary": {
+      "book": {
+        "id": "book",
+        "parent_id": null,
+        "kind": "book",
+        "text": "long",
+        "source": "long",
+        "page": null,
+        "ocr_confidence": null,
+        "ocr_spans": []
+      },
+      "chapters": [
+        {
+          "chapter": {
+            "id": "c1",
+            "parent_id": "book",
+            "kind": "chapter",
+            "text": "Bölüm 1",
+            "source": "long",
+            "page": 1,
+            "ocr_confidence": null,
+            "ocr_spans": []
+          },
+          "excerpts": [
+            {
+              "text": "Gözlem ekibi kıyıdaki sazlığın yanına ahşap bir ölçüm çubuğu yerleştirdi ve her sabah su yüksekliğini aynı noktadan kaydetti.",
+              "source": "long",
+              "page": 1,
+              "paragraph_id": "p1_0"
+            },
+            {
+              "text": "Rüzgârın güçlü estiği günlerde dalgalar okumayı zorlaştırdığı için ekip ölçümü korunaklı küçük koyda tekrarladı ve iki kaydı defterde ayrı tuttu.",
+              "source": "long",
+              "page": 1,
+              "paragraph_id": "p1_0"
+            },
+            {
+              "text": "Haftanın sonunda ölçümlerin değiştiği görüldü, ancak yağış kaydı bulunmadığından değişimin sebebi hakkında bir sonuç çıkarılmadı.",
+              "source": "long",
+              "page": 1,
+              "paragraph_id": "p1_0"
+            }
+          ]
+        }
+      ],
+      "excerpts": [
+        {
+          "text": "Gözlem ekibi kıyıdaki sazlığın yanına ahşap bir ölçüm çubuğu yerleştirdi ve her sabah su yüksekliğini aynı noktadan kaydetti.",
+          "source": "long",
+          "page": 1,
+          "paragraph_id": "p1_0"
+        },
+        {
+          "text": "Rüzgârın güçlü estiği günlerde dalgalar okumayı zorlaştırdığı için ekip ölçümü korunaklı küçük koyda tekrarladı ve iki kaydı defterde ayrı tuttu.",
+          "source": "long",
+          "page": 1,
+          "paragraph_id": "p1_0"
+        },
+        {
+          "text": "Haftanın sonunda ölçümlerin değiştiği görüldü, ancak yağış kaydı bulunmadığından değişimin sebebi hakkında bir sonuç çıkarılmadı.",
+          "source": "long",
+          "page": 1,
+          "paragraph_id": "p1_0"
+        }
+      ],
+      "discarded_excerpts": 0
+    }
+  },
+  {
+    "document": "multi",
+    "mode": "short",
+    "summary": {
+      "book": {
+        "id": "book",
+        "parent_id": null,
+        "kind": "book",
+        "text": "multi",
+        "source": "multi",
+        "page": null,
+        "ocr_confidence": null,
+        "ocr_spans": []
+      },
+      "chapters": [
+        {
+          "chapter": {
+            "id": "c1",
+            "parent_id": "book",
+            "kind": "chapter",
+            "text": "Bölüm 1",
+            "source": "multi",
+            "page": 1,
+            "ocr_confidence": null,
+            "ocr_spans": []
+          },
+          "excerpts": [
+            {
+              "text": "Karton parçaları kare biçiminde kesildi.",
+              "source": "multi",
+              "page": 1,
+              "paragraph_id": "p1_0"
+            },
+            {
+              "text": "İlk denemede yapı yana eğildi.",
+              "source": "multi",
+              "page": 1,
+              "paragraph_id": "p1_0"
+            }
+          ]
+        },
+        {
+          "chapter": {
+            "id": "c2",
+            "parent_id": "book",
+            "kind": "chapter",
+            "text": "Bölüm 2",
+            "source": "multi",
+            "page": 2,
+            "ocr_confidence": null,
+            "ocr_spans": []
+          },
+          "excerpts": [
+            {
+              "text": "Bağlantılara ek ip takıldı.",
+              "source": "multi",
+              "page": 2,
+              "paragraph_id": "p2_0"
+            },
+            {
+              "text": "Sonuçlar çizim defterine işlendi.",
+              "source": "multi",
+              "page": 2,
+              "paragraph_id": "p2_0"
+            }
+          ]
+        }
+      ],
+      "excerpts": [
+        {
+          "text": "İlk denemede yapı yana eğildi.",
+          "source": "multi",
+          "page": 1,
+          "paragraph_id": "p1_0"
+        },
+        {
+          "text": "Sonuçlar çizim defterine işlendi.",
+          "source": "multi",
+          "page": 2,
+          "paragraph_id": "p2_0"
+        }
+      ],
+      "discarded_excerpts": 0
+    }
+  },
+  {
+    "document": "multi",
+    "mode": "detailed",
+    "summary": {
+      "book": {
+        "id": "book",
+        "parent_id": null,
+        "kind": "book",
+        "text": "multi",
+        "source": "multi",
+        "page": null,
+        "ocr_confidence": null,
+        "ocr_spans": []
+      },
+      "chapters": [
+        {
+          "chapter": {
+            "id": "c1",
+            "parent_id": "book",
+            "kind": "chapter",
+            "text": "Bölüm 1",
+            "source": "multi",
+            "page": 1,
+            "ocr_confidence": null,
+            "ocr_spans": []
+          },
+          "excerpts": [
+            {
+              "text": "Karton parçaları kare biçiminde kesildi.",
+              "source": "multi",
+              "page": 1,
+              "paragraph_id": "p1_0"
+            },
+            {
+              "text": "Kareler pamuk ipiyle bağlandı.",
+              "source": "multi",
+              "page": 1,
+              "paragraph_id": "p1_0"
+            },
+            {
+              "text": "İlk denemede yapı yana eğildi.",
+              "source": "multi",
+              "page": 1,
+              "paragraph_id": "p1_0"
+            }
+          ]
+        },
+        {
+          "chapter": {
+            "id": "c2",
+            "parent_id": "book",
+            "kind": "chapter",
+            "text": "Bölüm 2",
+            "source": "multi",
+            "page": 2,
+            "ocr_confidence": null,
+            "ocr_spans": []
+          },
+          "excerpts": [
+            {
+              "text": "Bağlantılara ek ip takıldı.",
+              "source": "multi",
+              "page": 2,
+              "paragraph_id": "p2_0"
+            },
+            {
+              "text": "İkinci denemede yapı dengede kaldı.",
+              "source": "multi",
+              "page": 2,
+              "paragraph_id": "p2_0"
+            },
+            {
+              "text": "Sonuçlar çizim defterine işlendi.",
+              "source": "multi",
+              "page": 2,
+              "paragraph_id": "p2_0"
+            }
+          ]
+        }
+      ],
+      "excerpts": [
+        {
+          "text": "Karton parçaları kare biçiminde kesildi.",
+          "source": "multi",
+          "page": 1,
+          "paragraph_id": "p1_0"
+        },
+        {
+          "text": "Kareler pamuk ipiyle bağlandı.",
+          "source": "multi",
+          "page": 1,
+          "paragraph_id": "p1_0"
+        },
+        {
+          "text": "İlk denemede yapı yana eğildi.",
+          "source": "multi",
+          "page": 1,
+          "paragraph_id": "p1_0"
+        },
+        {
+          "text": "Bağlantılara ek ip takıldı.",
+          "source": "multi",
+          "page": 2,
+          "paragraph_id": "p2_0"
+        },
+        {
+          "text": "İkinci denemede yapı dengede kaldı.",
+          "source": "multi",
+          "page": 2,
+          "paragraph_id": "p2_0"
+        },
+        {
+          "text": "Sonuçlar çizim defterine işlendi.",
+          "source": "multi",
+          "page": 2,
+          "paragraph_id": "p2_0"
+        }
+      ],
+      "discarded_excerpts": 0
+    }
+  },
+  {
+    "document": "thermal",
+    "mode": "short",
+    "summary": {
+      "book": {
+        "id": "book",
+        "parent_id": null,
+        "kind": "book",
+        "text": "thermal",
+        "source": "thermal",
+        "page": null,
+        "ocr_confidence": null,
+        "ocr_spans": []
+      },
+      "chapters": [
+        {
+          "chapter": {
+            "id": "c1",
+            "parent_id": "book",
+            "kind": "chapter",
+            "text": "Bölüm 1",
+            "source": "thermal",
+            "page": 1,
+            "ocr_confidence": null,
+            "ocr_spans": []
+          },
+          "excerpts": [
+            {
+              "text": "Dr. Şen 12.05.2026 tarihinde ölçüm yaptı.",
+              "source": "thermal",
+              "page": 1,
+              "paragraph_id": "p1_0"
+            },
+            {
+              "text": "İkinci kayıt ilk kaydı doğrulamadı.",
+              "source": "thermal",
+              "page": 1,
+              "paragraph_id": "p1_0"
+            }
+          ]
+        }
+      ],
+      "excerpts": [
+        {
+          "text": "İkinci kayıt ilk kaydı doğrulamadı.",
+          "source": "thermal",
+          "page": 1,
+          "paragraph_id": "p1_0"
+        }
+      ],
+      "discarded_excerpts": 0
+    }
+  },
+  {
+    "document": "thermal",
+    "mode": "detailed",
+    "summary": {
+      "book": {
+        "id": "book",
+        "parent_id": null,
+        "kind": "book",
+        "text": "thermal",
+        "source": "thermal",
+        "page": null,
+        "ocr_confidence": null,
+        "ocr_spans": []
+      },
+      "chapters": [
+        {
+          "chapter": {
+            "id": "c1",
+            "parent_id": "book",
+            "kind": "chapter",
+            "text": "Bölüm 1",
+            "source": "thermal",
+            "page": 1,
+            "ocr_confidence": null,
+            "ocr_spans": []
+          },
+          "excerpts": [
+            {
+              "text": "Dr. Şen 12.05.2026 tarihinde ölçüm yaptı.",
+              "source": "thermal",
+              "page": 1,
+              "paragraph_id": "p1_0"
+            },
+            {
+              "text": "Sıcaklık 3,14 derece arttı.",
+              "source": "thermal",
+              "page": 1,
+              "paragraph_id": "p1_0"
+            },
+            {
+              "text": "Sıcaklık 4,14 derece artmadı.",
+              "source": "thermal",
+              "page": 1,
+              "paragraph_id": "p1_0"
+            },
+            {
+              "text": "İkinci kayıt ilk kaydı doğrulamadı.",
+              "source": "thermal",
+              "page": 1,
+              "paragraph_id": "p1_0"
+            }
+          ]
+        }
+      ],
+      "excerpts": [
+        {
+          "text": "Dr. Şen 12.05.2026 tarihinde ölçüm yaptı.",
+          "source": "thermal",
+          "page": 1,
+          "paragraph_id": "p1_0"
+        },
+        {
+          "text": "Sıcaklık 4,14 derece artmadı.",
+          "source": "thermal",
+          "page": 1,
+          "paragraph_id": "p1_0"
+        },
+        {
+          "text": "İkinci kayıt ilk kaydı doğrulamadı.",
+          "source": "thermal",
+          "page": 1,
+          "paragraph_id": "p1_0"
+        }
+      ],
+      "discarded_excerpts": 0
+    }
+  },
+  {
+    "document": "bridge",
+    "mode": "short",
+    "summary": {
+      "book": {
+        "id": "book",
+        "parent_id": null,
+        "kind": "book",
+        "text": "bridge",
+        "source": "bridge",
+        "page": null,
+        "ocr_confidence": null,
+        "ocr_spans": []
+      },
+      "chapters": [
+        {
+          "chapter": {
+            "id": "c1",
+            "parent_id": "book",
+            "kind": "chapter",
+            "text": "Bölüm 1",
+            "source": "bridge",
+            "page": 1,
+            "ocr_confidence": null,
+            "ocr_spans": []
+          },
+          "excerpts": [
+            {
+              "text": "Köprü modeli ince ahşap çubuklarla kuruldu.",
+              "source": "bridge",
+              "page": 1,
+              "paragraph_id": "p1_0"
+            },
+            {
+              "text": "Ekibin farklı yükleri sırayla koyup kaldırdığı uzun denemede Ekibin farklı yükleri sırayla koyup kaldırdığı uzun denemede Ekibin farklı yükleri sırayla koyup kaldırdığı uzun denemede Ekibin farklı yükleri sırayla koyup kaldırdığı uzun denemede Ekibin farklı yükleri sırayla koyup kaldırdığı uzun denemede ortadaki bağlantının gevşediği gözlendi.",
+              "source": "bridge",
+              "page": 1,
+              "paragraph_id": "p1_0"
+            }
+          ]
+        },
+        {
+          "chapter": {
+            "id": "c2",
+            "parent_id": "book",
+            "kind": "chapter",
+            "text": "Bölüm 2",
+            "source": "bridge",
+            "page": 2,
+            "ocr_confidence": null,
+            "ocr_spans": []
+          },
+          "excerpts": [
+            {
+              "text": "Bağlantı pamuk ipiyle güçlendirildi.",
+              "source": "bridge",
+              "page": 2,
+              "paragraph_id": "p2_0"
+            },
+            {
+              "text": "Son kayıt arşive kaldırıldı.",
+              "source": "bridge",
+              "page": 2,
+              "paragraph_id": "p2_0"
+            }
+          ]
+        }
+      ],
+      "excerpts": [
+        {
+          "text": "Ekibin farklı yükleri sırayla koyup kaldırdığı uzun denemede Ekibin farklı yükleri sırayla koyup kaldırdığı uzun denemede Ekibin farklı yükleri sırayla koyup kaldırdığı uzun denemede Ekibin farklı yükleri sırayla koyup kaldırdığı uzun denemede Ekibin farklı yükleri sırayla koyup kaldırdığı uzun denemede ortadaki bağlantının gevşediği gözlendi.",
+          "source": "bridge",
+          "page": 1,
+          "paragraph_id": "p1_0"
+        },
+        {
+          "text": "Son kayıt arşive kaldırıldı.",
+          "source": "bridge",
+          "page": 2,
+          "paragraph_id": "p2_0"
+        }
+      ],
+      "discarded_excerpts": 0
+    }
+  },
+  {
+    "document": "bridge",
+    "mode": "detailed",
+    "summary": {
+      "book": {
+        "id": "book",
+        "parent_id": null,
+        "kind": "book",
+        "text": "bridge",
+        "source": "bridge",
+        "page": null,
+        "ocr_confidence": null,
+        "ocr_spans": []
+      },
+      "chapters": [
+        {
+          "chapter": {
+            "id": "c1",
+            "parent_id": "book",
+            "kind": "chapter",
+            "text": "Bölüm 1",
+            "source": "bridge",
+            "page": 1,
+            "ocr_confidence": null,
+            "ocr_spans": []
+          },
+          "excerpts": [
+            {
+              "text": "Köprü modeli ince ahşap çubuklarla kuruldu.",
+              "source": "bridge",
+              "page": 1,
+              "paragraph_id": "p1_0"
+            },
+            {
+              "text": "Ekibin farklı yükleri sırayla koyup kaldırdığı uzun denemede Ekibin farklı yükleri sırayla koyup kaldırdığı uzun denemede Ekibin farklı yükleri sırayla koyup kaldırdığı uzun denemede Ekibin farklı yükleri sırayla koyup kaldırdığı uzun denemede Ekibin farklı yükleri sırayla koyup kaldırdığı uzun denemede ortadaki bağlantının gevşediği gözlendi.",
+              "source": "bridge",
+              "page": 1,
+              "paragraph_id": "p1_0"
+            }
+          ]
+        },
+        {
+          "chapter": {
+            "id": "c2",
+            "parent_id": "book",
+            "kind": "chapter",
+            "text": "Bölüm 2",
+            "source": "bridge",
+            "page": 2,
+            "ocr_confidence": null,
+            "ocr_spans": []
+          },
+          "excerpts": [
+            {
+              "text": "Bağlantı pamuk ipiyle güçlendirildi.",
+              "source": "bridge",
+              "page": 2,
+              "paragraph_id": "p2_0"
+            },
+            {
+              "text": "İkinci denemede model dengede kaldı.",
+              "source": "bridge",
+              "page": 2,
+              "paragraph_id": "p2_0"
+            },
+            {
+              "text": "Son kayıt arşive kaldırıldı.",
+              "source": "bridge",
+              "page": 2,
+              "paragraph_id": "p2_0"
+            }
+          ]
+        }
+      ],
+      "excerpts": [
+        {
+          "text": "Köprü modeli ince ahşap çubuklarla kuruldu.",
+          "source": "bridge",
+          "page": 1,
+          "paragraph_id": "p1_0"
+        },
+        {
+          "text": "Ekibin farklı yükleri sırayla koyup kaldırdığı uzun denemede Ekibin farklı yükleri sırayla koyup kaldırdığı uzun denemede Ekibin farklı yükleri sırayla koyup kaldırdığı uzun denemede Ekibin farklı yükleri sırayla koyup kaldırdığı uzun denemede Ekibin farklı yükleri sırayla koyup kaldırdığı uzun denemede ortadaki bağlantının gevşediği gözlendi.",
+          "source": "bridge",
+          "page": 1,
+          "paragraph_id": "p1_0"
+        },
+        {
+          "text": "Bağlantı pamuk ipiyle güçlendirildi.",
+          "source": "bridge",
+          "page": 2,
+          "paragraph_id": "p2_0"
+        },
+        {
+          "text": "İkinci denemede model dengede kaldı.",
+          "source": "bridge",
+          "page": 2,
+          "paragraph_id": "p2_0"
+        },
+        {
+          "text": "Son kayıt arşive kaldırıldı.",
+          "source": "bridge",
+          "page": 2,
+          "paragraph_id": "p2_0"
+        }
+      ],
+      "discarded_excerpts": 0
+    }
+  }
+]

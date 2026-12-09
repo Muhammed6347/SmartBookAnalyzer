@@ -1,0 +1,5 @@
+sample,condition,repeat,method,status,cer_delta,wer_delta,elapsed_delta_ms
+real_page_01,fotograf,1,raw_psm3,no_corners,,,
+real_page_01,fotograf,1,single_column_gray,no_corners,,,
+real_page_01,fotograf,2,raw_psm3,no_corners,,,
+real_page_01,fotograf,2,single_column_gray,no_corners,,,

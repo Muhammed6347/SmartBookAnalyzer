@@ -1,0 +1,11 @@
+{
+  "model": "qwen3:4b",
+  "num_ctx": 4096,
+  "num_predict": 512,
+  "temperature": 0,
+  "think": false,
+  "call_limit": 36,
+  "attempted_calls": 29,
+  "regression": "Saved synthesis proposals; verifier-only latency, not end-to-end",
+  "independent": "Same full page contexts, sequential calls, one repeat"
+}

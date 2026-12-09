@@ -1,0 +1,4 @@
+﻿case,mode,strategy,full_sentence_form,important_coverage_review,language_review_0_3,unsupported_claims_review,source_accuracy,overview_chapter_copies_before,overview_chapter_copies_after,overview_chapter_copy_rate,words,seconds,model_calls,fallback
+real,short,grounded,1.0,0.6666666666666666,2,0,1.0,1,0,0.0,20,27.42324499999995,2,False
+real,detailed,grounded,1.0,1.0,2,0,1.0,3,0,0.0,65,2120.1588479999996,2,False
+synthetic,detailed,grounded,1.0,1.0,3,0,1.0,3,1,1.0,20,14.011981999999989,2,False

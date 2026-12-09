@@ -1,0 +1,22 @@
+{
+  "dataset": "Synthetic Turkish Pilot Book (Anadolu Doğa ve Bilim Notları)",
+  "pages": 12,
+  "questions": 24,
+  "answerable_questions": 18,
+  "unanswerable_questions": 6,
+  "ocr_engine": "Tesseract 5.5.3 (tur)",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "llm_model": "qwen3:4b",
+  "chunk_size": 32,
+  "chunk_overlap": 6,
+  "top_k": 3,
+  "context_words": 120,
+  "strict_grounding": true,
+  "python": "3.12.2",
+  "packages": {
+    "chromadb": "1.5.9",
+    "sentence_transformers": "6.3.0",
+    "opencv": "5.1.0.95"
+  },
+  "hf_hub_offline": "1"
+}

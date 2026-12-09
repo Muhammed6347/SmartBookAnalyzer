@@ -1,0 +1,96 @@
+{
+  "reused_gold": {
+    "short": [
+      [
+        "çatıdaki oluktan toplandı"
+      ],
+      [
+        "bez filtreden geçirildi"
+      ],
+      [
+        "bahçedeki fidana verildi"
+      ]
+    ],
+    "long": [
+      [
+        "su yüksekliğini"
+      ],
+      [
+        "koyda tekrarladı"
+      ],
+      [
+        "sebebi hakkında bir sonuç çıkarılmadı"
+      ]
+    ],
+    "multi": [
+      [
+        "Karton",
+        "pamuk ipiyle"
+      ],
+      [
+        "İlk denemede yapı yana eğildi"
+      ],
+      [
+        "ek ip takıldı"
+      ],
+      [
+        "yapı dengede kaldı"
+      ],
+      [
+        "çizim defterine işlendi"
+      ]
+    ]
+  },
+  "independent": [
+    {
+      "id": "thermal",
+      "chapters": [
+        [
+          "Dr. Şen 12.05.2026 tarihinde ölçüm yaptı. Sıcaklık 3,14 derece arttı. Sıcaklık 3,14 derece arttı! Sıcaklık 4,14 derece artmadı. İkinci kayıt ilk kaydı doğrulamadı."
+        ]
+      ],
+      "gold": [
+        [
+          "12.05.2026"
+        ],
+        [
+          "3,14 derece arttı"
+        ],
+        [
+          "4,14 derece artmadı"
+        ],
+        [
+          "ilk kaydı doğrulamadı"
+        ]
+      ]
+    },
+    {
+      "id": "bridge",
+      "chapters": [
+        [
+          "Köprü modeli ince ahşap çubuklarla kuruldu. Ekibin farklı yükleri sırayla koyup kaldırdığı uzun denemede Ekibin farklı yükleri sırayla koyup kaldırdığı uzun denemede Ekibin farklı yükleri sırayla koyup kaldırdığı uzun denemede Ekibin farklı yükleri sırayla koyup kaldırdığı uzun denemede Ekibin farklı yükleri sırayla koyup kaldırdığı uzun denemede ortadaki bağlantının gevşediği gözlendi."
+        ],
+        [
+          "Bağlantı pamuk ipiyle güçlendirildi. İkinci denemede model dengede kaldı. Bağlantı pamuk ipiyle güçlendirildi. Son kayıt arşive kaldırıldı."
+        ]
+      ],
+      "gold": [
+        [
+          "ahşap çubuklarla"
+        ],
+        [
+          "bağlantının gevşediği"
+        ],
+        [
+          "pamuk ipiyle"
+        ],
+        [
+          "dengede kaldı"
+        ],
+        [
+          "arşive kaldırıldı"
+        ]
+      ]
+    }
+  ]
+}

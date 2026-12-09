@@ -1,0 +1,50 @@
+{
+  "question": "Deney rafındaki küçük kutunun üretim yılı nedir?",
+  "entries": [
+    {
+      "page": 1,
+      "text": "Gözlem defterinin 1. kaydında rüzgârın hafiflediği belirtilir. Kâğıt şeritler gölgeli masada sırayla dizilir. Öğleden sonra temizlenen kaplar kuruması için rafa bırakılır. Çalışma sonunda araçlar kontrol edilir ve pencere kapatılır."
+    },
+    {
+      "page": 2,
+      "text": "Gözlem defterinin 2. kaydında rüzgârın hafiflediği belirtilir. Kâğıt şeritler gölgeli masada sırayla dizilir. Öğleden sonra temizlenen kaplar kuruması için rafa bırakılır. Çalışma sonunda araçlar kontrol edilir ve pencere kapatılır."
+    },
+    {
+      "page": 3,
+      "text": "Gözlem defterinin 3. kaydında rüzgârın hafiflediği belirtilir. Kâğıt şeritler gölgeli masada sırayla dizilir. Öğleden sonra temizlenen kaplar kuruması için rafa bırakılır. Çalışma sonunda araçlar kontrol edilir ve pencere kapatılır."
+    },
+    {
+      "page": 4,
+      "text": "Gözlem defterinin 4. kaydında rüzgârın hafiflediği belirtilir. Kâğıt şeritler gölgeli masada sırayla dizilir. Öğleden sonra temizlenen kaplar kuruması için rafa bırakılır. Çalışma sonunda araçlar kontrol edilir ve pencere kapatılır."
+    },
+    {
+      "page": 5,
+      "text": "Gözlem defterinin 5. kaydında rüzgârın hafiflediği belirtilir. Kâğıt şeritler gölgeli masada sırayla dizilir. Öğleden sonra temizlenen kaplar kuruması için rafa bırakılır. Çalışma sonunda araçlar kontrol edilir ve pencere kapatılır."
+    },
+    {
+      "page": 6,
+      "text": "Gözlem defterinin 6. kaydında rüzgârın hafiflediği belirtilir. Kâğıt şeritler gölgeli masada sırayla dizilir. Öğleden sonra temizlenen kaplar kuruması için rafa bırakılır. Çalışma sonunda araçlar kontrol edilir ve pencere kapatılır."
+    },
+    {
+      "page": 777,
+      "text": "Deney rafındaki küçük kutunun doğrulama sözcüğü kehribardır."
+    }
+  ],
+  "raw": {
+    "model": "qwen3:4b",
+    "created_at": "2026-12-06T08:31:45.9031586Z",
+    "message": {
+      "role": "assistant",
+      "content": "{\n  \"cevap\": \"kehribardır\",\n  \"sayfa\": 777,\n  \"alinti\": \"Deney rafındaki küçük kutunun doğrulama sözcüğü kehribardır.\"\n}"
+    },
+    "done": true,
+    "done_reason": "stop",
+    "total_duration": 4484901900,
+    "load_duration": 15179900,
+    "prompt_eval_count": 781,
+    "prompt_eval_cached_count": 446,
+    "prompt_eval_duration": 1062479000,
+    "eval_count": 56,
+    "eval_duration": 3317395000
+  }
+}

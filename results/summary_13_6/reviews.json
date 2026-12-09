@@ -1,0 +1,104 @@
+{
+  "short": {
+    "short": {
+      "baseline": {
+        "covered": 1,
+        "supported": 1,
+        "unsupported": 0,
+        "language": 2,
+        "note": "Yalnızca suyun toplanması var."
+      },
+      "natural": {
+        "covered": 2,
+        "supported": 2,
+        "unsupported": 0,
+        "language": 2,
+        "note": "Toplama ve filtreleme var, fidana verme yok."
+      }
+    },
+    "detailed": {
+      "baseline": {
+        "covered": 2,
+        "supported": 2,
+        "unsupported": 0,
+        "language": 2,
+        "note": "Toplama ve filtreleme var."
+      },
+      "natural": {
+        "covered": 3,
+        "supported": 3,
+        "unsupported": 0,
+        "language": 2,
+        "note": "Üç olgu da var, özgün cümleler tekrarlanıyor."
+      }
+    }
+  },
+  "long": {
+    "short": {
+      "baseline": {
+        "covered": 1,
+        "supported": 1,
+        "unsupported": 0,
+        "language": 2,
+        "note": "Su yüksekliği kaydı var, tekrar ve nedensel belirsizlik yok."
+      },
+      "natural": {
+        "covered": 3,
+        "supported": 3,
+        "unsupported": 0,
+        "language": 2,
+        "note": "Kaynak alıntısına dönüş tüm olguları içeriyor, kısa değil."
+      }
+    },
+    "detailed": {
+      "baseline": {
+        "covered": 2,
+        "supported": 2,
+        "unsupported": 0,
+        "language": 2,
+        "note": "İzleme ve koyda tekrar var, neden belirsizliği yok."
+      },
+      "natural": {
+        "covered": 3,
+        "supported": 3,
+        "unsupported": 0,
+        "language": 2,
+        "note": "Üç olgu da özgün cümlelerle aktarılıyor."
+      }
+    }
+  },
+  "multi": {
+    "short": {
+      "baseline": {
+        "covered": 2,
+        "supported": 2,
+        "unsupported": 0,
+        "language": 2,
+        "note": "Karton ve ek ip var; ilk başarısızlık, denge ve kayıt yok."
+      },
+      "natural": {
+        "covered": 0,
+        "supported": 0,
+        "unsupported": 0,
+        "language": 0,
+        "note": "30 çağrı sınırında son doğrulama tamamlanmadı. Cevap yayınlanmadı."
+      }
+    },
+    "detailed": {
+      "baseline": {
+        "covered": 3,
+        "supported": 4,
+        "unsupported": 0,
+        "language": 2,
+        "note": "Malzeme, güçlendirme ve denge var. İlk eğilme ve sonuç kaydı yok."
+      },
+      "natural": {
+        "covered": 5,
+        "supported": 6,
+        "unsupported": 0,
+        "language": 2,
+        "note": "Kaynak alıntısına dönüş tüm olayları koruyor. Bölüm özetleri aynen tekrar ediliyor."
+      }
+    }
+  }
+}

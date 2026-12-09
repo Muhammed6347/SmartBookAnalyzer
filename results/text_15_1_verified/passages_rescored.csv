@@ -1,0 +1,7 @@
+﻿case,split,method,passages,mean_words,full_sentence_rate,fragment_rate,unexplained_loss,overlap_rate,source_match,max_embedding_tokens,processing_ms,boundary_labels
+synthetic,independent,word_32_6,7,12.571428571428571,0.2857142857142857,0.7142857142857143,0.0,0.0,1.0,42,18.259100000022954,annotated
+synthetic,independent,sentence_128,5,17.4,1.0,0.0,0.0,0.0,1,75,6.569200000058117,annotated
+095a10bf-c663-4082-9a87-1d1cb5f42fce,real_regression,word_32_6,8,20,0.5,0.5,0.0,0.075,1.0,66,0.8459999999104184,OCR_sentence_proxy
+095a10bf-c663-4082-9a87-1d1cb5f42fce,real_regression,sentence_128,4,39.25,1.0,0.0,0.0,0.0573248407643312,1,112,8.226599999943573,OCR_sentence_proxy
+aaa8cb11-4a71-4ded-a353-9c0aadd50bd7,real_regression,word_32_6,8,20,0.5,0.5,0.0,0.075,1.0,66,0.9737999998833402,OCR_sentence_proxy
+aaa8cb11-4a71-4ded-a353-9c0aadd50bd7,real_regression,sentence_128,4,39.25,1.0,0.0,0.0,0.0573248407643312,1,112,6.0144000001400855,OCR_sentence_proxy

@@ -1,0 +1,17 @@
+﻿document,split,mode,method,coverage,duplicate_rate,whole_sentence_rate,source_accuracy,words,seconds,timing,model_calls
+short,reused,short,algorithmic,0.3333333333333333,0.0,1.0,1.0,5,0.0022754999999961,local_end_to_end,0
+short,reused,short,archived_baseline,0.3333333333333333,0.0,1.0,1.0,5,14.975132999999914,archived_model_end_to_end,1
+short,reused,detailed,algorithmic,1.0,0.0,1.0,1.0,14,0.00037939999947411707,local_end_to_end,0
+short,reused,detailed,archived_baseline,0.6666666666666666,0.0,1.0,1.0,9,3.7902983000003587,archived_model_end_to_end,1
+long,reused,short,algorithmic,0.3333333333333333,0.0,1.0,1.0,15,0.0010380000003351597,local_end_to_end,0
+long,reused,short,archived_baseline,0.3333333333333333,0.0,1.0,1.0,18,3.649565000000621,archived_model_end_to_end,1
+long,reused,detailed,algorithmic,1.0,0.0,1.0,1.0,53,0.0007822999996278668,local_end_to_end,0
+long,reused,detailed,archived_baseline,0.6666666666666666,0.0,1.0,1.0,38,3.769315700000334,archived_model_end_to_end,1
+multi,reused,short,algorithmic,0.4,0.0,1.0,1.0,9,0.001247700000021723,local_end_to_end,0
+multi,reused,short,archived_baseline,0.2,0.0,1.0,1.0,9,7.003530399999363,archived_model_end_to_end,2
+multi,reused,detailed,algorithmic,1.0,0.0,1.0,1.0,27,0.0006566000001839711,local_end_to_end,0
+multi,reused,detailed,archived_baseline,0.6,0.0,1.0,1.0,18,7.084918399999879,archived_model_end_to_end,2
+thermal,independent,short,algorithmic,0.25,0.0,1.0,1.0,5,0.0005020999997213949,local_end_to_end,0
+thermal,independent,detailed,algorithmic,0.75,0.0,1.0,1.0,15,0.000536399999873538,local_end_to_end,0
+bridge,independent,short,algorithmic,0.4,0.0,1.0,1.0,48,0.0010924999996859697,local_end_to_end,0
+bridge,independent,detailed,algorithmic,1.0,0.0,1.0,1.0,63,0.0015577999993183766,local_end_to_end,0

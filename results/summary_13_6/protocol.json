@@ -1,0 +1,11 @@
+{
+  "model": "qwen3:4b",
+  "num_ctx": 8192,
+  "num_predict": 512,
+  "temperature": 0,
+  "think": false,
+  "calls": 21,
+  "limit": 30,
+  "repeats": 1,
+  "references": "Authored before inference; single-reviewer evaluation"
+}

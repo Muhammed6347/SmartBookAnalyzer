@@ -1,0 +1,37 @@
+{
+  "reviewer": "assistant, single review; partial answers count as incorrect",
+  "observations": [
+    {
+      "case": "accident",
+      "method": "baseline",
+      "note": "Kanıt bulundu; uzun ve ilgisiz ek alıntılardan sonra doğrulayıcı reddetti."
+    },
+    {
+      "case": "direction",
+      "method": "baseline",
+      "note": "Revire yönü birebir alıntıda ve sayfa 1 kaynağında mevcut."
+    },
+    {
+      "case": "accident",
+      "method": "candidate",
+      "note": "Model alıntıya kaynakta bulunmayan bir parça ekledi; birebir denetim reddetti."
+    },
+    {
+      "case": "direction",
+      "method": "candidate",
+      "note": "Revire bilgisi doğru; akıcılık tek sözcükle sınırlı."
+    },
+    {
+      "case": "accident",
+      "method": "candidate_v2",
+      "note": "Sopa bilgisi var; yüzüne çarpma olayı açık anlatılmadığı için kısmi cevap."
+    },
+    {
+      "case": "unsupported",
+      "method": "unsupported",
+      "note": "Pil sayısı fiyat yerine kullanılmadı; kaynak dışı soru reddedildi."
+    }
+  ],
+  "attempts": 11,
+  "default_enabled": false
+}

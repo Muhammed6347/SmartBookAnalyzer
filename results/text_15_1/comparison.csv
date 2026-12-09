@@ -1,0 +1,5 @@
+﻿split,method,questions,recall_at_k,evidence_in_passage,context_evidence,context_tokens,retrieval_ms
+independent,word_32_6,6,1.0,0.3333333333333333,0.3333333333333333,121,70.3836333333167
+independent,sentence_128,6,1.0,0.8333333333333334,0.75,125.83333333333333,87.66456666662255
+real_regression,word_32_6,4,1.0,1.0,0.5,126.75,66.72687500005736
+real_regression,sentence_128,4,1.0,1.0,1.0,127.5,65.2933750000102

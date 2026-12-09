@@ -1,0 +1,28 @@
+[
+  {
+    "document_id": "095a10bf-c663-4082-9a87-1d1cb5f42fce",
+    "layout": "page_001_single_column_gray_layout.json",
+    "width": 1536,
+    "height": 2048,
+    "language": "tur",
+    "ocr_config": "--psm 6",
+    "blocks": 1,
+    "paragraphs": 6,
+    "lines": 19,
+    "word_count": 148,
+    "mean_word_confidence": 94.53378378378379
+  },
+  {
+    "document_id": "aaa8cb11-4a71-4ded-a353-9c0aadd50bd7",
+    "layout": "page_001_auto_quality_layout.json",
+    "width": 1536,
+    "height": 2048,
+    "language": "tur",
+    "ocr_config": "--psm 6",
+    "blocks": 1,
+    "paragraphs": 6,
+    "lines": 19,
+    "word_count": 148,
+    "mean_word_confidence": 94.53378378378379
+  }
+]

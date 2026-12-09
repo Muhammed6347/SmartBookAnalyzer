@@ -1,0 +1,7 @@
+﻿case,method,correct_full,partial_answer,false_rejection,correct_rejection,source_match,unsupported_answer,answer,pages,seconds,model_calls,error
+accident,baseline,False,False,True,False,,False,Kaynaklarda bu soruyu yanıtlamak için yeterli bilgi yok.,,46.72328519999974,2,
+direction,baseline,True,False,False,False,True,False,Birebir alıntılar private kaydında,1,10.464731400000346,2,
+accident,candidate,False,False,True,False,,False,Kaynaklarda bu soruyu yanıtlamak için yeterli bilgi yok.,,17.98322989999997,1,
+direction,candidate,True,False,False,False,True,False,revire,1,14.350861800000075,2,
+accident,candidate_v2,False,True,False,False,True,False,Anlatıcının başına beyzbol sopası gelmiştir.,1,27.264100699999744,2,
+unsupported,unsupported,True,False,False,True,,False,Kaynaklarda bu soruyu yanıtlamak için yeterli bilgi yok.,,15.17139300000008,2,

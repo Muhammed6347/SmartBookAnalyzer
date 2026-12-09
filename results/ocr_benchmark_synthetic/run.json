@@ -1,0 +1,12 @@
+{
+  "dataset": "synthetic",
+  "images": 15,
+  "repeats": 2,
+  "rows": 210,
+  "python": "3.12.2",
+  "opencv": "5.1.0",
+  "tesseract": "5.5.3.20260724",
+  "language": "tur",
+  "font": "arial.ttf",
+  "font_sha256": "edfbd22a3d088fc2f5d7c79b8c9c732df6dc878a60f0a80be0f92a3c7a634404"
+}

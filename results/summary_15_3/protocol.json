@@ -1,0 +1,16 @@
+{
+  "model": "qwen3:4b",
+  "context": 8192,
+  "temperature": 0,
+  "think": false,
+  "max_output_tokens": 512,
+  "limit": 6,
+  "attempts": 6,
+  "book_files_unchanged": true,
+  "conditions": [
+    "real short",
+    "real detailed",
+    "synthetic detailed"
+  ],
+  "synthetic_short": "not measured with real model"
+}

@@ -1,0 +1,143 @@
+{
+  "pages": [
+    {
+      "page": 1,
+      "chapter": "Bölüm 1: Rasathane",
+      "paragraphs": [
+        [
+          "Rasathanedeki ekip şiddetli rüzgâr sırasında çatıdaki ölçüm düzeneğinin bağlantısı gevşeyip hafif metal halka yere düştüğü için önce deney"
+        ],
+        [
+          "alanını boşalttı, ardından yedek bağlantıyı takarak aynı yükseklikte aynı ölçümü yeniden başlattı ve sonuçları önceki kayıtlarla karıştırmadan ayrı bir deftere yazdı."
+        ],
+        [
+          "Gözlem gecesi gökyüzü açık kaldı."
+        ]
+      ],
+      "sentences": [
+        "Rasathanedeki ekip şiddetli rüzgâr sırasında çatıdaki ölçüm düzeneğinin bağlantısı gevşeyip hafif metal halka yere düştüğü için önce deney alanını boşalttı, ardından yedek bağlantıyı takarak aynı yükseklikte aynı ölçümü yeniden başlattı ve sonuçları önceki kayıtlarla karıştırmadan ayrı bir deftere yazdı.",
+        "Gözlem gecesi gökyüzü açık kaldı."
+      ]
+    },
+    {
+      "page": 2,
+      "chapter": "Bölüm 1: Rasathane",
+      "paragraphs": [
+        [
+          "Dr. Şen 12.05.2026 tarihinde basıncı 3,14 kPa olarak kaydetti.",
+          "Basınç artmadı. Ölçüm tekrarlanmadı."
+        ]
+      ],
+      "sentences": [
+        "Dr. Şen 12.05.2026 tarihinde basıncı 3,14 kPa olarak kaydetti.",
+        "Basınç artmadı.",
+        "Ölçüm tekrarlanmadı."
+      ]
+    },
+    {
+      "page": 3,
+      "chapter": "Bölüm 2: Atölye",
+      "paragraphs": [
+        [
+          "Gölge­",
+          "lik pencerenin önüne kondu. Ankara-İzmir güzergâhı değişmedi.",
+          "Usta ölçüleri değiştirmedi. Kutu kırmızıya boyanmadı."
+        ]
+      ],
+      "sentences": [
+        "Gölgelik pencerenin önüne kondu.",
+        "Ankara-İzmir güzergâhı değişmedi.",
+        "Usta ölçüleri değiştirmedi.",
+        "Kutu kırmızıya boyanmadı."
+      ]
+    },
+    {
+      "page": 4,
+      "chapter": "Bölüm 2: Atölye",
+      "paragraphs": [
+        [
+          "İnce kartondan yapılan kutunun kapağı",
+          "pamuk ipiyle bağlandı ve kutu"
+        ],
+        [
+          "kuzey duvarındaki rafa kaldırıldı.",
+          "Kapak tekrar açılmadı."
+        ]
+      ],
+      "sentences": [
+        "İnce kartondan yapılan kutunun kapağı pamuk ipiyle bağlandı ve kutu kuzey duvarındaki rafa kaldırıldı.",
+        "Kapak tekrar açılmadı."
+      ]
+    }
+  ],
+  "questions": [
+    [
+      "s1",
+      "Rasathanede düzenek bozulunca ekip hangi işlemleri yaptı?",
+      [
+        [
+          1,
+          "Rasathanedeki ekip şiddetli rüzgâr sırasında çatıdaki ölçüm düzeneğinin bağlantısı gevşeyip hafif metal halka yere düştüğü için önce deney alanını boşalttı, ardından yedek bağlantıyı takarak aynı yükseklikte aynı ölçümü yeniden başlattı ve sonuçları önceki kayıtlarla karıştırmadan ayrı bir deftere yazdı."
+        ]
+      ]
+    ],
+    [
+      "s2",
+      "Basınç hangi tarihte ve kaç kPa olarak kaydedildi?",
+      [
+        [
+          2,
+          "Dr. Şen 12.05.2026 tarihinde basıncı 3,14 kPa olarak kaydetti."
+        ]
+      ]
+    ],
+    [
+      "s3",
+      "Gölgelik nereye kondu?",
+      [
+        [
+          3,
+          "Gölgelik pencerenin önüne kondu."
+        ]
+      ]
+    ],
+    [
+      "s4",
+      "Kutu neyle bağlandı ve nerede saklandı?",
+      [
+        [
+          4,
+          "İnce kartondan yapılan kutunun kapağı pamuk ipiyle bağlandı ve kutu kuzey duvarındaki rafa kaldırıldı."
+        ]
+      ]
+    ],
+    [
+      "s5",
+      "Basınç arttı mı ve kutu kırmızıya boyandı mı?",
+      [
+        [
+          2,
+          "Basınç artmadı."
+        ],
+        [
+          3,
+          "Kutu kırmızıya boyanmadı."
+        ]
+      ]
+    ],
+    [
+      "s6",
+      "Rasathanenin sonucu nasıl kaydedildi ve kutu nereye kaldırıldı?",
+      [
+        [
+          1,
+          "Rasathanedeki ekip şiddetli rüzgâr sırasında çatıdaki ölçüm düzeneğinin bağlantısı gevşeyip hafif metal halka yere düştüğü için önce deney alanını boşalttı, ardından yedek bağlantıyı takarak aynı yükseklikte aynı ölçümü yeniden başlattı ve sonuçları önceki kayıtlarla karıştırmadan ayrı bir deftere yazdı."
+        ],
+        [
+          4,
+          "İnce kartondan yapılan kutunun kapağı pamuk ipiyle bağlandı ve kutu kuzey duvarındaki rafa kaldırıldı."
+        ]
+      ]
+    ]
+  ]
+}

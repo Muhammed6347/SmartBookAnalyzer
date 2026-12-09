@@ -1,0 +1,28 @@
+[
+  {
+    "document_id": "095a10bf-c663-4082-9a87-1d1cb5f42fce",
+    "layout_files": [
+      "page_001_single_column_gray_layout.json"
+    ],
+    "stored_passages": 8,
+    "reproduced_matches_stored": true,
+    "all_files_unchanged": true,
+    "layout_sha256": {
+      "page_001_single_column_gray_layout.json": "23d28b611c0899994824bf534faa40dd5ad0ae944670912dde778009160dcc77"
+    },
+    "database_read": "SQLite URI mode=ro; no production Chroma client"
+  },
+  {
+    "document_id": "aaa8cb11-4a71-4ded-a353-9c0aadd50bd7",
+    "layout_files": [
+      "page_001_auto_quality_layout.json"
+    ],
+    "stored_passages": 8,
+    "reproduced_matches_stored": true,
+    "all_files_unchanged": true,
+    "layout_sha256": {
+      "page_001_auto_quality_layout.json": "bbb472b6ec4416c15c65210ee03ebebe177a6131d3da8d8ccb4b6f10c14cb605"
+    },
+    "database_read": "SQLite URI mode=ro; no production Chroma client"
+  }
+]

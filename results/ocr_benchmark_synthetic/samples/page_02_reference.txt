@@ -1,0 +1,9 @@
+Atölyede üç küçük kâğıt uçak hazırlandı.
+İlk uçağın kanatları geniş, ikinci uçağın kanatları dardı.
+Üçüncü uçağın uçları yukarı doğru hafifçe kıvrılmıştı.
+Her uçak aynı çizginin gerisinden sırayla havaya bırakıldı.
+
+Geniş kanatlı uçak daha uzun süre havada süzüldü.
+Dar kanatlı uçak ise başlangıçta daha hızlı ilerledi.
+Ölçüm tekrarlanırken başlangıç çizgisi ve yükseklik sabit kaldı.
+Sonuçlar çizelgeye işlendi ve her uçuş ayrı değerlendirildi.

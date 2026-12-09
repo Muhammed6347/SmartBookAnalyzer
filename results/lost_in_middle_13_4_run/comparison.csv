@@ -1,0 +1,4 @@
+method,runs,answer_correct,source_correct,prompt_tokens,elapsed_ms
+direct,12,0.5,0.5,1188.5,9310.935508333348
+flat,4,0.5,0.5,384.5,5957.577174999926
+hierarchical,4,0.5,0.5,401,5984.450950000053

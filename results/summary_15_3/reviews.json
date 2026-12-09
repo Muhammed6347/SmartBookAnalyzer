@@ -1,0 +1,37 @@
+{
+  "reviewer": "assistant, no independent human review",
+  "old_short": "User-reported incomplete fragment; no new legacy-model call",
+  "old_detailed": "Exact text and timing not measured",
+  "observations": [
+    {
+      "case": "real",
+      "mode": "short",
+      "coverage_definition": [
+        "Sopa çarpması",
+        "Yaralanma",
+        "Yardıma gelen insanlar"
+      ],
+      "note": "Kısa gerçek çıktı yardımı kapsamıyor. Ayrıntılı çıktı yardıma gelenleri kapsıyor. Gerçek çıktılar kaynak cümlelerini sıralıyor ve beyzbol ayrıntısını açıkça vermiyor."
+    },
+    {
+      "case": "real",
+      "mode": "detailed",
+      "coverage_definition": [
+        "Sopa çarpması",
+        "Yaralanma",
+        "Yardıma gelen insanlar"
+      ],
+      "note": "Kısa gerçek çıktı yardımı kapsamıyor. Ayrıntılı çıktı yardıma gelenleri kapsıyor. Gerçek çıktılar kaynak cümlelerini sıralıyor ve beyzbol ayrıntısını açıkça vermiyor."
+    },
+    {
+      "case": "synthetic",
+      "mode": "detailed",
+      "coverage_definition": [
+        "Sera denemesinde nem sensörü kuruldu.",
+        "Kablo gevşeyince ölçüm durdu ve ekip bağlantıyı yeniledi.",
+        "Ölçüm yeniden başladı ve sonuç deftere kaydedildi."
+      ],
+      "note": "Neden, müdahale ve sonuç kaynakla uyumlu."
+    }
+  ]
+}

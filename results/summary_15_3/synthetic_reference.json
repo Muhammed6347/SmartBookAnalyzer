@@ -1,0 +1,8 @@
+{
+  "facts": [
+    "Sera denemesinde nem sensörü kuruldu.",
+    "Kablo gevşeyince ölçüm durdu ve ekip bağlantıyı yeniledi.",
+    "Ölçüm yeniden başladı ve sonuç deftere kaydedildi."
+  ],
+  "reference": "Seraya kurulan nem sensörünün gevşeyen kablosu ölçümü durdurdu. Bağlantı yenilenince ölçüm yeniden başladı ve sonuç kaydedildi."
+}

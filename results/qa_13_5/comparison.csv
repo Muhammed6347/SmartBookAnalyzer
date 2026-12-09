@@ -1,0 +1,4 @@
+﻿method,questions,answerable,unanswerable,answered,errors,answer_accuracy,source_accuracy,unsupported_answer_rate,correct_rejection_rate,false_rejection_rate,mean_seconds,median_seconds,mean_context_words,mean_prompt_tokens,mean_output_tokens
+raw,12,8,4,10,0,0.875,0.875,0.3,0.5,0.0,7.756628541666752,6.9224238000001606,44,525.5,115.66666666666667
+baseline,12,8,4,3,0,0.375,0.375,0.0,1.0,0.625,9.27495699166665,8.915612649999957,44,759.9166666666666,83.08333333333333
+synthesis,12,8,4,9,0,0.875,0.875,0.2222222222222222,0.75,0.0,11.538010550000044,10.73445525000011,44,840.0833333333334,140.66666666666666
