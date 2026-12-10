@@ -35,11 +35,13 @@ Türkçe fiziksel kitap sayfalarını görüntüden metne dönüştüren, doküm
 ---
 
 ## Dokümantasyon ve Klasör Haritası
+- **[Bilimsel Proje Raporu](docs/scientific_report.md)** — Özet/Abstract, mimari, A/B/C/D, EVREN/NVIDIA, 15.5 gerçek sayfa ve 15.6 performans bulgularını içeren final akademik rapor.
+- **[Sunum Taslağı](docs/presentation_outline.md)** — 12 slaytlık savunma sunumu, konuşmacı notları ve jüri soru-cevap hazırlığı.
 - **[Mimari ve Tasarım Kararları](docs/architecture.md)** — Modül yapısı, sağlayıcı seçimi, belge bazlı embedder koruması ve map-reduce tasarımı.
 - **[Kurulum ve Kullanım Kılavuzu](docs/setup_and_usage.md)** — Windows PowerShell kurulumu, CLI komutları, API uçları, `.env` ve Flutter çalıştırma adımları.
 - **[Deney Protokolleri ve Sonuçlar](docs/experiments.md)** — OCR, RAG, QA, Özetleme, EVREN/NVIDIA NIM ve A/B/C/D pilot deney tabloları.
 - `src/book_analyzer/` — Ana Python paketi.
 - `mobile_app/` — Flutter Android uygulaması.
 - `experiments/` & `results/` — Tekrarlanabilir deney betikleri ve CSV/JSON/PNG kayıtları.
-- `tests/` — Python birim ve entegrasyon testleri (`265` test).
+- `tests/` — Python birim ve entegrasyon testleri (`267` test).
 - `data/` — Ham, işlenmiş ve referans veriler (Git dışında tutulur).

@@ -1,0 +1,9 @@
+{
+  "stage": "before",
+  "ocr_6pages_auto_quality_ms": 6696.6,
+  "llm_3calls_ms": [
+    13048.9,
+    11587.1,
+    11638.4
+  ]
+}

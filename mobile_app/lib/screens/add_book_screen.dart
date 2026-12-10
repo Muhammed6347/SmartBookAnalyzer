@@ -29,7 +29,7 @@ class _AddBookScreenState extends State<AddBookScreen> {
   final _form = GlobalKey<FormState>();
   final _title = TextEditingController();
   final List<XFile> _pages = [];
-  OcrProfile _profile = OcrProfile.baseline;
+  OcrProfile _profile = OcrProfile.autoQuality;
   bool _picking = true;
   bool _uploading = false;
   SavedBook? _pending;

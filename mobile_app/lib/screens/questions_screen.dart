@@ -27,7 +27,7 @@ class QuestionsScreen extends StatefulWidget {
 class _QuestionsScreenState extends State<QuestionsScreen> {
   final _question = TextEditingController();
   String? _selectedId;
-  bool _grounded = false;
+  bool _grounded = true;
   bool _loading = false;
   BookAnswer? _answer;
   String? _error;

@@ -27,7 +27,7 @@ class SummaryScreen extends StatefulWidget {
 class _SummaryScreenState extends State<SummaryScreen> {
   String? _selected;
   SummaryMode _mode = SummaryMode.short;
-  bool _grounded = false;
+  bool _grounded = true;
   BookSummary? _summary;
   String? _error;
   bool _loading = false;

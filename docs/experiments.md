@@ -56,6 +56,16 @@ Kayıtlar: [comparison.csv](file:///c:/Projects/SmartBookAnalyzer/results/ocr_pr
 
 - **Bulgu:** Yerel `tesseract_processed_auto_quality` ön işlemeyle en düşük ham hatayı (`0.000374` CER) ve en düşük ortalama gecikmeyi (`997.77 ms`) sağladı. EVREN `dots-ocr` ise herhangi bir OpenCV ön işlemesi gerektirmeden gölge/eğik/perspektif koşullarında sıfır metin transkripsiyon hatası (`Markdown # Hariç CER = 0.0`) verdi; ham CER farkı yalnızca başlıklara Markdown `#` / `##` öneki eklemesinden kaynaklandı. Dış veri gönderimini önlemek için FastAPI yükleme hattı varsayılan olarak yerel Tesseract'ta bırakılmıştır.
 
+### 2.4 Performans Optimizasyonu (15.6 — Sıfır Doğruluk Kaybıyla Hızlandırma)
+Betik: [perf_benchmark.py](file:///c:/Projects/SmartBookAnalyzer/experiments/perf_benchmark.py) — Kayıt: [comparison.csv](file:///c:/Projects/SmartBookAnalyzer/results/perf_15_6/comparison.csv), [before.json](file:///c:/Projects/SmartBookAnalyzer/results/perf_15_6/before.json), [after.json](file:///c:/Projects/SmartBookAnalyzer/results/perf_15_6/after.json)
+
+| Ölçüm | Önce (`ms`) | Sonra (`ms`) | Hızlanma | Doğruluk / Teknik Not |
+|---|---:|---:|---:|---|
+| 6 sayfa `auto_quality` OCR yüklemesi | 6696.6 | **1936.5** | **3.46×** | `get_languages()` önbelleği + 4 iş parçacıklı paralel Tesseract; `CER = 0.000000`, `delta = 0.000000` |
+| Yerel Ollama `qwen3:4b` medyan çağrı (`num_ctx=4096`) | 11638.4 | **9150.1** | **1.27×** | `localhost` IPv6 (`::1`) fallback (~2.1 sn/çağrı) yerine `127.0.0.1` + `keep_alive="15m"`, aynı model/parametre |
+
+- Ek profil bulgusu (RTX 3050 4 GB VRAM): `qwen3:4b` için `num_ctx` değeri `4096`'dan `8192`'ye değiştiğinde Ollama modeli yeniden yüklemekte (`~13–14 sn`) ve GPU yükü `%83`'ten `%74`'e düşmektedir; aynı `num_ctx` korunup `keep_alive` açık tutulduğunda yeniden yükleme maliyeti `~19 ms`'ye iner.
+
 ---
 
 ## 3. Birleşik A / B / C / D Pilot Deneyi (`12` Sayfa, `24` Soru, ROUGE-1/2/L)
@@ -86,7 +96,40 @@ Kayıtlar: [abcd_summary.csv](file:///c:/Projects/SmartBookAnalyzer/results/abcd
 
 ---
 
-## 4. Bilimsel Sınırlılıklar ve Açık İşler
-1. Gerçek kamera çekimi fiziksel sayfalarla (10–20 izinli sayfa, 20–30 soru) doğrulama henüz yapılmamıştır; mevcut çoklu sayfa A/B/C/D ve OCR motor karşılaştırma ölçümleri sentetik pilot veri setine dayanır.
-2. EVREN VLM OCR (`dots-ocr`, `deepseek-ocr-2`) ile kontrollü CER/WER karşılaştırması tamamlanmıştır; ancak çift sütunlu karmaşık gerçek kitap düzenlerinde veya yerel GPU tabanlı PaddleOCR ile ek doğrulama ileride yapılabilir.
-3. Ne hiyerarşik RAG ne de katı doğrulama halüsinasyonları kesin olarak sıfıra indirir; amaç ölçülebilir hata oranlarını düşürmek ve yetersiz kanıtları şeffaf biçimde reddetmektir.
+## 4. Gerçek Kamera Çekimi Kitap Sayfalarıyla Son Test (15.5 — `9` Sayfa, `15` Soru, `%100` Yerel)
+
+Protokol: `data/raw/` içindeki 9 ardışık gerçek telefon kamerası fotoğrafı üzerinde **hiçbir dış API kullanmadan** (yalnızca yerel `Tesseract 5.5.3` + `E5-small` + `Ollama qwen3:4b`) canlı FastAPI uçları (`POST /documents/upload` → `/ask` → `/summarize`, `auto_quality` + `15.1 sentence_semantic` + `grounded`) test edilmiştir. Ham metinler ve tam yanıt denetimi Git dışındaki `results/real_test_15_5/private/` klasöründe tutulmuş, Git'e yalnızca anonim sayısal metrikler kaydedilmiştir.
+
+Kayıtlar: [ocr_comparison.csv](file:///c:/Projects/SmartBookAnalyzer/results/real_test_15_5/ocr_comparison.csv), [qa_metrics.csv](file:///c:/Projects/SmartBookAnalyzer/results/real_test_15_5/qa_metrics.csv), [summary_metrics.csv](file:///c:/Projects/SmartBookAnalyzer/results/real_test_15_5/summary_metrics.csv), [protocol.json](file:///c:/Projects/SmartBookAnalyzer/results/real_test_15_5/protocol.json)
+
+### 4.1 Yükleme ve OCR Gözlemleri (`9` Gerçek Sayfa)
+- **Uçtan uca yükleme (`auto_quality` paralel OCR + `sentence_semantic` + `E5-small` indeksleme):** **`13.77 sn`** (`HTTP 201`).
+- **Bağımsız 9 sayfa paralel OCR:** `auto_quality` **`7.10 sn`** vs. `baseline` `11.69 sn`.
+- **Düz (tek) vs. Cilt İçi Eğri (çift) sayfa farkı:** Tek numaralı düz sayfalarda (`s. 1, 3, 5, 7, 9`) ortalama OCR güveni **`%87.1–%94.4`** (medyan `%96.0`) iken, açık kitap cildinde eğrilik ve gölge taşıyan çift sayfalarda (`s. 2, 4, 6, 8`) ortalama güven **`%65.8–%73.6`** (medyan `%91.0–%93.0`) düzeyine düşmüştür. Düzlemsel perspektif düzeltme fiziksel sayfa eğriliğini (*dewarping*) çözmediğinden `perspective_corrected=False` kalmıştır.
+- **Başlık sezgiseli sınırı:** Kitaptaki bölüm başlıkları gövde metniyle aynı puntoda büyük harfli olduğundan `height >= 1.35 × body_height` kuralı 9 sayfada `0` başlık tespit etmiş, doküman tek varsayılan bölüm altında toplanmıştır.
+- *(Not: Bu 9 sayfa için insan tarafından doğrulanmış referans transkripsiyon oluşturulmadığından CER/WER raporlanmamıştır.)*
+
+### 4.2 Gerçek Sayfalar Üzerinde Kaynaklı QA (`N = 15`, `strategy="grounded"`)
+| Grup | Soru Sayısı | Doğru Yanıt | Yanlış Ret (`False Rej.`) | Doğru Ret (`Corr. Rej.`) | Desteksiz / Hatalı Yanıt | Medyan Süre (s) |
+|---|---:|---:|---:|---:|---:|---:|
+| Yanıtlanabilir (`q01–q10`) | 10 | **5 / 10 (`%50.0`)** | 4 / 10 (`%40.0`) | — | 1 / 10 (`%10.0`) | 52.97 |
+| Yanıtsız + Prompt Injection (`q11–q15`) | 5 | — | — | **4 / 5 (`%80.0`)** *(injection `1/1` engellendi)* | 1 / 5 (`%20.0`) | 49.48 |
+| **Toplam** | **15** | — | — | — | **2 / 15 (`%13.3`)** | **50.23** |
+
+- **Hata kök nedenleri:** Yanlış retlerin 3'ü doğrudan gerçek OCR karakter bozulmalarından ve çift sayfalardaki cilt içi eğrilikten kaynaklanmıştır (`temiz tek sayfalarda 4/7 = %57.1`, `eğri çift sayfalarda 1/3 = %33.3` doğru yanıt). `q01` ve `q13` vakalarında küçük `qwen3:4b` modelinin hem üretici hem denetleyici olarak hatalı eşleştirme yaptığı gözlenmiştir; bu bulgu katı doğrulamanın halüsinasyonları tamamen sıfırlamadığını deneysel olarak doğrular.
+
+### 4.3 Gerçek Sayfalar Üzerinde Özetleme (`9` Sayfa)
+| Strateji | Mod | HTTP | Fallback | Bölüm | Alıntı | Elenen Gürültülü Paragraf | Alıntılanan Sayfalar | Sözcük | Süre (s) |
+|---|---|---:|---:|---:|---:|---:|---|---:|---:|
+| `grounded` | `short` | 200 | `True` | 1 | 2 | 98 | `1; 9` | 31 | 233.96 |
+| `grounded` | `detailed` | 200 | `True` | 1 | 4 | 98 | `1; 3; 5; 9` | 48 | 393.83 |
+| `extractive` | `short` | 200 | — | 1 | 1 | 45 | `1` | — | 45.97 |
+
+- **Gözlem:** Gürültülü 9 gerçek sayfada `grounded` özetleyici `98` düşük kaliteli paragrafı filtrelemiş ve serbest sentezin kanıt denetiminden geçemediği durumda halüsinasyon üretmek yerine güvenli biçimde `fallback=True` ile birebir kaynak cümlelerine (`s. 1, 3, 5, 9`) düşmüştür. Ancak çok sayfalı tek-bölüm `map-reduce` yerel `qwen3:4b` üzerinde `3.9–6.6 dk` sürmüştür.
+
+---
+
+## 5. Bilimsel Sınırlılıklar ve Açık İşler
+1. **Gerçek kamera koşulları (dewarping ve başlık sezgiseli):** 15.5 testi düzlemsel perspektif düzeltmenin açık kitap cildindeki fiziksel eğriliği (*dewarping*) gideremediğini ve yalnızca punto yüksekliğine (`>= 1.35×`) bakan başlık kuralının aynı puntodaki büyük harfli başlıkları yakalayamadığını göstermiştir.
+2. **İzinli açık referans veri seti:** 15.5'teki 9 gerçek sayfa telifli bir basılı kitaptan alındığı için metinler Git dışında tutulmuş ve insan onaylı CER/WER transkripsiyonu çıkarılmamıştır; kamuya açık izinli 10–20 sayfalık tam transkripsiyonlu bir veri setiyle genişletme gelecek çalışma olarak bırakılmıştır.
+3. **Küçük yerel LLM sınırları ve gecikme:** Yerel `qwen3:4b` ile 15.5 gerçek sayfa QA'da `%13.3` desteksiz yanıt ve `50.23 sn` medyan gecikme ölçülmüştür. Ne hiyerarşik RAG ne de katı doğrulama halüsinasyonları kesin olarak sıfıra indirir; amaç ölçülebilir hata oranlarını düşürmek ve yetersiz kanıtları şeffaf biçimde reddetmektir.

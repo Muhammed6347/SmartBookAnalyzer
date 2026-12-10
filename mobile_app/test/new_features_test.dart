@@ -20,6 +20,14 @@ class _ExtendedService extends DocumentService {
   SummaryStrategy? requestedStrategy;
 
   @override
+  Future<BookAnswer> ask(String id, String question) async {
+    groundedAskCalled = false;
+    return const BookAnswer('“Arılar polen taşır.” [Doğa kitabı, s. 1]', [
+      BookCitation('Doğa kitabı', 1, 'Arılar polen taşır.'),
+    ]);
+  }
+
+  @override
   Future<BookAnswer> askWithStrategy(
     String id,
     String question, {
@@ -29,6 +37,21 @@ class _ExtendedService extends DocumentService {
     return const BookAnswer('Arılar çiçeklerden polen taşır.', [
       BookCitation('Doğa kitabı', 1, 'Arılar polen taşır.'),
     ]);
+  }
+
+  @override
+  Future<BookSummary> summarize(String id, SummaryMode mode) async {
+    requestedStrategy = SummaryStrategy.extractive;
+    return BookSummary(
+      sample.title,
+      mode,
+      const [
+        ChapterSummary('Bölüm 1: Doğa', [
+          SummaryExcerpt('Doğa kitabı', 1, 'Arılar polen taşır.'),
+        ]),
+      ],
+      const [SummaryExcerpt('Doğa kitabı', 1, 'Arılar polen taşır.')],
+    );
   }
 
   @override
@@ -74,7 +97,9 @@ void main() {
     expect((await const BookStore().load()).map((b) => b.id), [second.id]);
   });
 
-  testWidgets('AddBookScreen exposes autoQuality OCR profile', (tester) async {
+  testWidgets('AddBookScreen defaults to autoQuality OCR profile', (
+    tester,
+  ) async {
     OcrProfile? chosen;
     final picker = _SinglePicker();
     final service = _UploadCapture((p) => chosen = p);
@@ -93,12 +118,6 @@ void main() {
     await tester.enterText(find.byType(TextFormField), sample.title);
     await tester.tap(find.text('Galeri'));
     await tester.pumpAndSettle();
-    final dropdown = find.byType(DropdownButtonFormField<OcrProfile>);
-    await tester.ensureVisible(dropdown);
-    await tester.tap(dropdown);
-    await tester.pumpAndSettle();
-    await tester.tap(find.text(OcrProfile.autoQuality.label).last);
-    await tester.pumpAndSettle();
     final submit = find.text('Kitabı yükle');
     await tester.ensureVisible(submit);
     await tester.tap(submit);
@@ -106,7 +125,7 @@ void main() {
     expect(chosen, OcrProfile.autoQuality);
   });
 
-  testWidgets('QuestionsScreen and SummaryScreen support grounded toggles', (
+  testWidgets('QuestionsScreen and SummaryScreen default to grounded and toggle off', (
     tester,
   ) async {
     final service = _ExtendedService();
@@ -128,12 +147,17 @@ void main() {
     await tester.tap(find.text(sample.title).last);
     await tester.pumpAndSettle();
     await tester.enterText(find.byType(TextField), 'Arılar ne yapar?');
-    await tester.tap(find.text('Doğal ve kaynak doğrulamalı yanıt'));
-    await tester.pumpAndSettle();
+    await tester.pump();
     await tester.tap(find.text('Soruyu gönder'));
     await tester.pumpAndSettle();
     expect(service.groundedAskCalled, isTrue);
     expect(find.text('Arılar çiçeklerden polen taşır.'), findsOneWidget);
+
+    await tester.tap(find.text('Doğal ve kaynak doğrulamalı yanıt'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Soruyu gönder'));
+    await tester.pumpAndSettle();
+    expect(service.groundedAskCalled, isFalse);
 
     await tester.pumpWidget(
       MaterialApp(
@@ -152,8 +176,6 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text(sample.title).last);
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Kaynaklı doğal özet'));
-    await tester.pumpAndSettle();
     await tester.tap(find.text('Özet oluştur'));
     await tester.pumpAndSettle();
     expect(service.requestedStrategy, SummaryStrategy.grounded);
@@ -161,6 +183,12 @@ void main() {
       find.text('Arılar bitkilerin tozlaşmasına yardımcı olur.'),
       findsOneWidget,
     );
+
+    await tester.tap(find.text('Kaynaklı doğal özet'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Özet oluştur'));
+    await tester.pumpAndSettle();
+    expect(service.requestedStrategy, SummaryStrategy.extractive);
   });
 
   testWidgets(

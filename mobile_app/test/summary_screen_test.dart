@@ -16,6 +16,13 @@ class _Summaries extends DocumentService {
     calls.add((id, mode));
     return result.future;
   }
+
+  @override
+  Future<BookSummary> summarizeWithStrategy(
+    String id,
+    SummaryMode mode, {
+    SummaryStrategy strategy = SummaryStrategy.extractive,
+  }) => summarize(id, mode);
 }
 
 void main() {

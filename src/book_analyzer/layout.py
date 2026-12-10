@@ -10,7 +10,14 @@ from statistics import median
 import cv2
 import pytesseract
 
-from .ocr import LANGUAGE, OCR_CONFIG, SINGLE_COLUMN_CONFIG, _command_lock, find_tesseract
+from .ocr import (
+    LANGUAGE,
+    OCR_CONFIG,
+    SINGLE_COLUMN_CONFIG,
+    ensure_tesseract_language,
+    find_tesseract,
+    use_tesseract,
+)
 from .preprocessing import Image, read_image, to_grayscale
 
 
@@ -154,12 +161,9 @@ def _mark_headings(blocks: list[Region], page_width: int) -> None:
 def _ocr_data(image: Image, config: str = OCR_CONFIG) -> dict[str, list]:
     command = find_tesseract()
     rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB) if image.ndim == 3 else image
-    with _command_lock:
-        previous = pytesseract.pytesseract.tesseract_cmd
-        pytesseract.pytesseract.tesseract_cmd = command
+    with use_tesseract(command):
         try:
-            if LANGUAGE not in pytesseract.get_languages():
-                raise RuntimeError("Tesseract Türkçe dil paketini (tur) göremiyor.")
+            ensure_tesseract_language(command, LANGUAGE)
             return pytesseract.image_to_data(
                 rgb, lang=LANGUAGE, config=config, output_type=pytesseract.Output.DICT
             )
@@ -167,8 +171,6 @@ def _ocr_data(image: Image, config: str = OCR_CONFIG) -> dict[str, list]:
             raise RuntimeError(f"Tesseract çalıştırılamadı: {command}") from error
         except pytesseract.TesseractError as error:
             raise RuntimeError(f"Sayfa düzeni OCR işlemi başarısız: {error}") from error
-        finally:
-            pytesseract.pytesseract.tesseract_cmd = previous
 
 
 def _draw_box(image: Image, box: Box, color: tuple[int, int, int], thickness: int) -> None:

@@ -1,0 +1,4 @@
+strategy,mode,status_code,elapsed_ms,fallback,chapter_count,excerpt_count,discarded_excerpts,cited_pages,summary_words
+grounded,short,200,233964.4,True,1,2,98,1;9,31
+grounded,detailed,200,393828.9,True,1,4,98,1;3;5;9,48
+extractive,short,200,45970.4,,1,1,45,1,0

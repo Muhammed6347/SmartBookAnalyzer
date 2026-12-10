@@ -1,9 +1,11 @@
 """Extract Turkish text from raw and rectified page images."""
 
 import argparse
+from collections.abc import Iterator
+from contextlib import contextmanager
 from pathlib import Path
 from shutil import which
-from threading import Lock
+from threading import Condition, Lock
 
 import cv2
 import pytesseract
@@ -17,6 +19,51 @@ SINGLE_COLUMN_PSM = 6
 OCR_CONFIG = f"--psm {BASELINE_PSM}"
 SINGLE_COLUMN_CONFIG = f"--psm {SINGLE_COLUMN_PSM}"
 _command_lock = Lock()
+_command_cond = Condition(_command_lock)
+_active_command: str | None = None
+_active_count = 0
+_saved_command: str | None = None
+_DEFAULT_GET_LANGUAGES = pytesseract.get_languages
+_verified_languages: set[tuple[str, str]] = set()
+
+
+@contextmanager
+def use_tesseract(command: str) -> Iterator[None]:
+    """Bind pytesseract to ``command`` while allowing concurrent OCR with the same binary."""
+    global _active_command, _active_count, _saved_command
+    with _command_cond:
+        while _active_count > 0 and _active_command != command:
+            _command_cond.wait()
+        if _active_count == 0:
+            _saved_command = pytesseract.pytesseract.tesseract_cmd
+            pytesseract.pytesseract.tesseract_cmd = command
+            _active_command = command
+        _active_count += 1
+    try:
+        yield
+    finally:
+        with _command_cond:
+            _active_count -= 1
+            if _active_count == 0:
+                pytesseract.pytesseract.tesseract_cmd = _saved_command
+                _active_command = None
+                _saved_command = None
+                _command_cond.notify_all()
+
+
+def ensure_tesseract_language(command: str, language: str = LANGUAGE) -> None:
+    """Verify the Tesseract language pack once per real binary; always invoke mocked callables."""
+    is_default = pytesseract.get_languages is _DEFAULT_GET_LANGUAGES
+    key = (command, language)
+    if is_default:
+        with _command_lock:
+            if key in _verified_languages:
+                return
+    if language not in pytesseract.get_languages():
+        raise RuntimeError(f"Tesseract Türkçe dil paketini ({language}) göremiyor.")
+    if is_default:
+        with _command_lock:
+            _verified_languages.add(key)
 
 
 def find_tesseract() -> str:
@@ -47,12 +94,9 @@ def extract_page_texts(raw_path: Path, rectified_path: Path, output_dir: Path) -
     }
     command = find_tesseract()
     texts: dict[str, str] = {}
-    with _command_lock:
-        previous_command = pytesseract.pytesseract.tesseract_cmd
-        pytesseract.pytesseract.tesseract_cmd = command
+    with use_tesseract(command):
         try:
-            if LANGUAGE not in pytesseract.get_languages():
-                raise RuntimeError("Tesseract Türkçe dil paketini (tur) göremiyor.")
+            ensure_tesseract_language(command, LANGUAGE)
             for variant, image in images.items():
                 try:
                     texts[variant] = pytesseract.image_to_string(
@@ -62,8 +106,6 @@ def extract_page_texts(raw_path: Path, rectified_path: Path, output_dir: Path) -
                     raise RuntimeError(f"OCR başarısız ({inputs[variant]}): {error}") from error
         except pytesseract.TesseractNotFoundError as error:
             raise RuntimeError(f"Tesseract çalıştırılamadı: {command}") from error
-        finally:
-            pytesseract.pytesseract.tesseract_cmd = previous_command
 
     output_dir.mkdir(parents=True, exist_ok=True)
     for variant, path in outputs.items():

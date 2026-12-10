@@ -25,7 +25,7 @@ def test_chat_posts_utf8_to_local_model(connection):
         status=200, read=Mock(return_value=b'{"done":true,"message":{"content":"{}"}}'),
     )
     assert llm.OllamaClient(9).chat("Türkçe", "ışık", schema={"type": "object"}) == "{}"
-    factory.assert_called_once_with("localhost", 11434, timeout=9)
+    factory.assert_called_once_with("127.0.0.1", 11434, timeout=9)
     method, path, body, _ = socket.request.call_args.args
     assert (method, path) == ("POST", "/api/chat")
     assert "ışık".encode("utf-8") in body

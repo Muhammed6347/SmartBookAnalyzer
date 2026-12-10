@@ -1,0 +1,10 @@
+page,side_pattern,baseline_words,baseline_mean_conf,baseline_headings,auto_quality_variant,auto_quality_corrected,auto_quality_words,auto_quality_median_conf,auto_quality_mean_conf,auto_quality_headings
+1,odd_flat,148,94.05,0,gray,False,148,96.0,94.39,0
+2,even_gutter_curved,270,75.08,0,gray,False,302,92.0,65.78,0
+3,odd_flat,258,87.4,0,gray,False,251,96.0,87.1,0
+4,even_gutter_curved,210,83.01,1,gray,False,312,93.0,73.59,0
+5,odd_flat,212,89.75,0,gray,False,211,96.0,91.73,0
+6,even_gutter_curved,221,84.18,0,gray,False,331,91.0,72.16,0
+7,odd_flat,230,90.94,0,gray,False,232,96.0,90.34,0
+8,even_gutter_curved,234,76.03,0,gray,False,304,93.0,71.44,0
+9,odd_flat,238,89.05,0,gray,False,236,96.0,90.07,0

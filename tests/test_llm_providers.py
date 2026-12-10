@@ -59,7 +59,9 @@ def test_ollama_client_supports_custom_model_and_think_flag(monkeypatch):
     payload = json.loads(socket.request.call_args.args[2])
     assert payload["model"] == "custom-turkish:4b"
     assert payload["think"] is True
+    assert payload["keep_alive"] == llm.DEFAULT_KEEP_ALIVE
     assert payload["options"]["num_ctx"] == 4096
+    factory.assert_called_once_with("127.0.0.1", 11434, timeout=30)
     socket.close.assert_called_once()
 
 

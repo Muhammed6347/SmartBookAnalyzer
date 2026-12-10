@@ -22,6 +22,14 @@ class E5Embedder:
         except OSError as error:
             raise RuntimeError(f"E5 modeli yüklenemedi ({cache_dir}): {error}") from error
 
+    def token_count(self, text: str) -> int:
+        """Return the E5 passage token length for sentence-aware chunking."""
+        return len(
+            self._model.tokenizer(
+                f"passage: {text}", add_special_tokens=True, truncation=False, verbose=False,
+            )["input_ids"]
+        )
+
     def encode(self, texts: Sequence[str], *, role: Literal["query", "passage"]) -> list[list[float]]:
         """Prefix inputs by role and return unit-length E5 vectors."""
         if role not in ("query", "passage"):

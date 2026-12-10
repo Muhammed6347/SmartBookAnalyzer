@@ -397,3 +397,60 @@ def test_list_delete_and_grounded_ask_endpoints(service, tmp_path, monkeypatch):
     assert [item["document_id"] for item in client.get("/documents").json()] == [second["document_id"]]
 
 
+def test_upload_uses_semantic_sentence_chunking_and_normalizes_ocr(service, tmp_path, monkeypatch):
+    client, _ = service
+
+    def wrapped_layout(image, directory):
+        path = directory / f"{image.stem}_layout.json"
+        directory.mkdir(exist_ok=True)
+        paragraphs = [
+            {"lines": [
+                {"text": "Bölüm 1: Botanik", "heading_candidate": True},
+                {"text": "Tozlaşma sü\u00ad", "heading_candidate": False},
+            ]},
+            {"lines": [
+                {"text": "reci ilkbaharda arılarla hızlanır. İkinci cümle burada biter.", "heading_candidate": False},
+            ]},
+        ]
+        path.write_text(json.dumps({"blocks": [{"paragraphs": paragraphs}]}, ensure_ascii=False), encoding="utf-8")
+        return {"json": path}
+
+    monkeypatch.setattr(api, "analyze_page", wrapped_layout)
+    response = upload(client, "Botanik")
+    assert response.status_code == 201
+    document = response.json()
+    assert document["chunking_strategy"] == "sentence_semantic"
+
+    seen_contexts: list[str] = []
+
+    class CaptureOllama:
+        def __init__(self, *, context_limit=None):
+            pass
+
+        def chat(self, system, prompt, *, schema):
+            data = json.loads(prompt)
+            if "kaynaklar" in data:
+                seen_contexts.extend(item["metin"] for item in data["kaynaklar"])
+                return json.dumps({
+                    "cevap": "Tozlaşma süreci ilkbaharda arılarla hızlanır.",
+                    "kanitlar": [{"kaynak_id": 1, "alinti": "Tozlaşma süreci ilkbaharda arılarla hızlanır."}],
+                })
+            return json.dumps({
+                "gerekce": "Doğrudan destekleniyor.",
+                "talimat_var": False,
+                "soruyla_ilgili": True,
+                "soruyu_tam_yanitlar": True,
+                "cevap_destekli": True,
+            })
+
+    monkeypatch.setattr(api, "OllamaClient", CaptureOllama)
+    ask = client.post(
+        f"/documents/{document['document_id']}/ask",
+        json={"question": "Tozlaşma süreci ne zaman hızlanır?", "strategy": "grounded"},
+    )
+    assert ask.status_code == 200
+    assert any("Tozlaşma süreci ilkbaharda arılarla hızlanır." in text for text in seen_contexts)
+    assert ask.json()["answer"] == "Tozlaşma süreci ilkbaharda arılarla hızlanır."
+
+
+

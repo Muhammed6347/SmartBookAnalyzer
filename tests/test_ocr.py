@@ -100,3 +100,23 @@ def test_tesseract_discovery(tmp_path, monkeypatch):
         ocr.find_tesseract()
     fallback.touch()
     assert ocr.find_tesseract() == str(fallback)
+
+
+def test_use_tesseract_allows_parallel_same_command_and_restores_previous():
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    original = ocr.pytesseract.pytesseract.tesseract_cmd
+    barrier = Barrier(2, timeout=2.0)
+
+    def worker(_: int) -> str:
+        with ocr.use_tesseract("parallel-tesseract"):
+            barrier.wait()
+            return ocr.pytesseract.pytesseract.tesseract_cmd
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        seen = list(pool.map(worker, range(2)))
+
+    assert seen == ["parallel-tesseract", "parallel-tesseract"]
+    assert ocr.pytesseract.pytesseract.tesseract_cmd == original
+

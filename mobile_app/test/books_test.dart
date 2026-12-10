@@ -4,6 +4,8 @@ import 'package:image_picker/image_picker.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:smart_book_analyzer/app.dart';
 import 'package:smart_book_analyzer/models/book.dart';
+import 'package:smart_book_analyzer/models/book_answer.dart';
+import 'package:smart_book_analyzer/models/book_summary.dart';
 import 'package:smart_book_analyzer/models/health_status.dart';
 import 'package:smart_book_analyzer/services/book_store.dart';
 import 'package:smart_book_analyzer/services/document_service.dart';
@@ -56,6 +58,20 @@ class TestDocuments extends DocumentService {
     detailId = id;
     return BookDetails.fromJson(document());
   }
+
+  @override
+  Future<BookAnswer> askWithStrategy(
+    String id,
+    String question, {
+    bool grounded = false,
+  }) => ask(id, question);
+
+  @override
+  Future<BookSummary> summarizeWithStrategy(
+    String id,
+    SummaryMode mode, {
+    SummaryStrategy strategy = SummaryStrategy.extractive,
+  }) => summarize(id, mode);
 }
 
 class TestHealth extends HealthService {

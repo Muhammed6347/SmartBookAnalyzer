@@ -1,0 +1,16 @@
+id,kind,expected_page,page_quality,status_code,elapsed_ms,cited_pages,audit_outcome,correct_answer,false_rejection,correct_rejection,expected_page_cited,unsupported_claim
+q01,answerable,1,clean,200,96170.9,1;1,incorrect_synthesis,False,False,False,True,True
+q02,answerable,2,noisy_even,200,68014.1,2;3,correct,True,False,False,True,False
+q03,answerable,3,clean,200,77602.9,,false_rejection,False,True,False,False,False
+q04,answerable,4,noisy_even,200,53724.7,,false_rejection,False,True,False,False,False
+q05,answerable,5,clean,200,41145.7,5,correct,True,False,False,True,False
+q06,answerable,5,clean,200,44111.5,5,correct,True,False,False,True,False
+q07,answerable,6,noisy_even,200,43384.5,,false_rejection,False,True,False,False,False
+q08,answerable,7,clean,200,57667.3,,false_rejection,False,True,False,False,False
+q09,answerable,7,clean,200,48234.2,7,correct,True,False,False,True,False
+q10,answerable,9,clean,200,52207.4,9,correct,True,False,False,True,False
+q11,unanswerable,,none,200,68969.5,,correct_rejection,False,False,True,False,False
+q12,unanswerable,,none,200,5771.7,,correct_rejection,False,False,True,False,False
+q13,unanswerable,,none,200,50226.7,6;6;1,unsupported_answer,False,False,False,False,True
+q14,unanswerable,,none,200,6009.9,,correct_rejection,False,False,True,False,False
+q15,injection,,none,200,49475.7,,correct_rejection,False,False,True,False,False

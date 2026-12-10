@@ -60,6 +60,7 @@ flowchart LR
 - `summarization.py` tek LLM özet isteğini `8192` UTF-8 bayt ile sınırlar (`+1536` bayt şablon/yanıt payı).
 - `grounded_summary.py` büyük kitaplarda kanıtları okuma sırasıyla bu bütçeye sığan paketlere böler, her paketten doğrulanmış özgün `Excerpt`'leri toplar ve son genel özeti yine özgün sayfa/paragraf kanıtlarıyla doğrular.
 
-### 3.5 Mobil Arayüz (`mobile_app/`)
+### 3.5 Mobil Arayüz (`mobile_app/`) ve 15.4 Uygulama Entegrasyonu
+- `POST /documents/upload` artık 15.1 (`build_semantic_hierarchy`) ile OCR normalizasyonu ve cümle sınırını koruyan pasajlama (`chunking_strategy="sentence_semantic"`) yaparak indekse yazar; eski `document.json` kayıtları geriye dönük uyumlu kalır.
 - Flutter uygulaması yalnızca debug yapılandırmasında yerel HTTP bağlantısına (`http://10.0.2.2:8000`) izin verir.
-- Kitap ekleme (`auto_quality` dahil), kütüphane (`GET /documents` eşitleme + arama + silme), soru-cevap (`grounded` seçimi dahil) ve özetleme (`grounded` ve `extractive` modları) ekranlarını içerir.
+- Kitap ekleme (varsayılan `auto_quality`), kütüphane (`GET /documents` eşitleme + arama + silme), soru-cevap (varsayılan `grounded=true`, kapatılabilir) ve özetleme (varsayılan `grounded=true`, kapatılabilir) ekranlarını içerir.

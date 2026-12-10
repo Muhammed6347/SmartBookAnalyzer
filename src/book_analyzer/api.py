@@ -1,6 +1,7 @@
 """Serve the existing book analysis pipeline on a local FastAPI API."""
 
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 import gc
 from io import BytesIO
 import os
@@ -33,6 +34,7 @@ from .semantic_hierarchy import build_semantic_hierarchy
 from .grounded_summary import summarize_grounded
 
 MAX_PAGES = 10
+MAX_OCR_WORKERS = 4
 MAX_PAGE_BYTES = 8 * 1024 * 1024
 MAX_UPLOAD_BYTES = 32 * 1024 * 1024
 MAX_PIXELS = 12_000_000
@@ -69,6 +71,7 @@ class DocumentResponse(OCRResponse):
     title: str
     pages: list[PageResponse]
     ocr_strategy: Literal["auto_quality"] | None = None
+    chunking_strategy: Literal["word_window", "sentence_semantic"] | None = None
     embedder: Literal["local", "evren"] | None = None
     reranker: Literal["evren"] | None = None
 
@@ -300,6 +303,14 @@ def _build_llm_client(*, context_limit: int | None = None) -> LLMClient:
     )
 
 
+def _passage_token_counter(embedder: object) -> Callable[[str], int]:
+    """Use the embedder's exact tokenizer when available, else a safe Turkish word estimate."""
+    counter = getattr(embedder, "token_count", None)
+    if callable(counter):
+        return counter
+    return lambda text: max(1, len(text.split()) * 2)
+
+
 def _release_index(index_dir: Path) -> None:
     """Stop and evict ChromaDB's cached system for one document before deleting files on Windows."""
     try:
@@ -333,6 +344,7 @@ def create_app(
     app = FastAPI(title="Akıllı Kitap Analiz API")
     app.add_middleware(UploadLimit)
     embedders: dict[str, E5Embedder | EvrenEmbedder] = {}
+    retrievers: dict[tuple[Path, str], HierarchicalRetriever | RerankedHierarchicalRetriever] = {}
     reranker: EvrenReranker | None = None
     reranker_loaded = False
     model_lock = Lock()
@@ -343,14 +355,22 @@ def create_app(
         nonlocal reranker, reranker_loaded
         try:
             selected = _configured_embedder_name() if embedder_name is None else embedder_name
+            cache_key = (directory.resolve(), selected)
             with model_lock:
+                cached = retrievers.get(cache_key)
+                if cached is not None:
+                    return cached
                 if selected not in embedders:
                     embedders[selected] = _build_embedder(selected)
                 if not reranker_loaded:
                     reranker = _build_reranker()
                     reranker_loaded = True
-            base = HierarchicalRetriever(directory / "index", embedders[selected])
-            return RerankedHierarchicalRetriever(base, reranker) if reranker is not None else base
+                base = HierarchicalRetriever(directory / "index", embedders[selected])
+                instance: HierarchicalRetriever | RerankedHierarchicalRetriever = (
+                    RerankedHierarchicalRetriever(base, reranker) if reranker is not None else base
+                )
+                retrievers[cache_key] = instance
+                return instance
         except (RuntimeError, OSError, ValueError) as error:
             raise HTTPException(503, f"Embedding modeli veya vektör indeksi açılamadı: {error}") from error
 
@@ -395,30 +415,50 @@ def create_app(
         directory = root / str(document_id)
         raw_dir = directory / "raw"
         raw_dir.mkdir(parents=True, exist_ok=False)
-        pages = []
+        pages: list[PageResponse] = []
+        processed_dir = directory / "processed"
+        raw_files: list[tuple[int, Path]] = []
+        for number, (data, extension) in enumerate(images, start=1):
+            raw = raw_dir / f"page_{number:03}{extension}"
+            raw.write_bytes(data)
+            raw_files.append((number, raw))
+
+        def _process_uploaded_page(item: tuple[int, Path]) -> PageResponse:
+            number, raw = item
+            try:
+                if auto_quality:
+                    chosen = analyze_quality_page(raw, processed_dir)
+                    return PageResponse(
+                        page=number, perspective_corrected=chosen.corrected,
+                        ocr_variant=chosen.variant, ocr_confidence=chosen.confidence,
+                    )
+                corrected = _process_page(raw, processed_dir, effective_profile)
+                return PageResponse(page=number, perspective_corrected=corrected)
+            except (ValueError, cv2.error) as error:
+                raise HTTPException(422, f"{number}. sayfa işlenemedi.") from error
+
         try:
-            for number, (data, extension) in enumerate(images, start=1):
-                raw = raw_dir / f"page_{number:03}{extension}"
-                raw.write_bytes(data)
-                try:
-                    if auto_quality:
-                        chosen = analyze_quality_page(raw, directory / "processed")
-                        page = PageResponse(
-                            page=number, perspective_corrected=chosen.corrected,
-                            ocr_variant=chosen.variant, ocr_confidence=chosen.confidence,
-                        )
-                    else:
-                        corrected = _process_page(raw, directory / "processed", effective_profile)
-                        page = PageResponse(page=number, perspective_corrected=corrected)
-                except (ValueError, cv2.error) as error:
-                    raise HTTPException(422, f"{number}. sayfa işlenemedi.") from error
-                pages.append(page)
-            nodes = build_hierarchy(
-                title, _layouts(directory, pages, effective_profile, auto_quality=auto_quality),
+            if len(raw_files) == 1:
+                pages = [_process_uploaded_page(raw_files[0])]
+            else:
+                processed_dir.mkdir(exist_ok=True)
+                workers = min(MAX_OCR_WORKERS, len(raw_files))
+                with ThreadPoolExecutor(max_workers=workers) as pool:
+                    pages = list(pool.map(_process_uploaded_page, raw_files))
+            doc_retriever = retriever(directory, embedder_name=active_embedder)
+            token_counter = _passage_token_counter(embedders[active_embedder])
+            hierarchy = build_semantic_hierarchy(
+                title,
+                _layouts(directory, pages, effective_profile, auto_quality=auto_quality),
+                str(document_id),
+                token_counter,
+                max_tokens=128,
+                overlap_sentences=1,
             )
+            nodes = list(hierarchy.nodes)
             if not any(node.kind == "passage" for node in nodes):
                 raise HTTPException(422, "Sayfalarda dizine eklenebilecek metin bulunamadı.")
-            retriever(directory, embedder_name=active_embedder).index(nodes)
+            doc_retriever.index(nodes)
         except ValueError as error:
             raise HTTPException(422, f"Doküman indekslenemedi: {error}") from error
         except RuntimeError as error:
@@ -427,6 +467,7 @@ def create_app(
         document = DocumentResponse(
             document_id=document_id, title=title, pages=pages,
             ocr_profile=effective_profile, ocr_strategy="auto_quality" if auto_quality else None,
+            chunking_strategy="sentence_semantic",
             embedder=active_embedder, reranker=active_reranker,
         )
         temporary = directory / "document.tmp"
@@ -441,6 +482,10 @@ def create_app(
     @app.delete("/documents/{document_id}")
     def delete_document(document_id: UUID) -> DeleteDocumentResponse:
         directory, _ = _load_document(root, document_id)
+        resolved = directory.resolve()
+        with model_lock:
+            for key in [k for k in retrievers if k[0] == resolved]:
+                retrievers.pop(key, None)
         _release_index(directory / "index")
         gc.collect()
         try:

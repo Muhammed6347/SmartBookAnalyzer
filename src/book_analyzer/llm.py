@@ -13,7 +13,10 @@ from pathlib import Path
 import httpx
 
 MODEL = "qwen3:4b"
-ENDPOINT = "http://localhost:11434/api/chat"
+OLLAMA_HOST = "127.0.0.1"
+OLLAMA_PORT = 11434
+ENDPOINT = f"http://{OLLAMA_HOST}:{OLLAMA_PORT}/api/chat"
+DEFAULT_KEEP_ALIVE = "15m"
 NVIDIA_MODEL = "thinkingmachines/inkling-2-small"
 NVIDIA_ENDPOINT = "https://integrate.api.nvidia.com/v1/chat/completions"
 
@@ -140,6 +143,7 @@ class OllamaClient:
         context_limit: int | None = None,
         model: str = MODEL,
         think: bool = False,
+        keep_alive: str | int | None = DEFAULT_KEEP_ALIVE,
     ) -> None:
         if not isfinite(timeout) or timeout <= 0:
             raise ValueError("Ollama zaman aşımı pozitif ve sonlu olmalıdır.")
@@ -149,6 +153,8 @@ class OllamaClient:
         self.context_limit = context_limit
         self.model = model.strip()
         self.think = bool(think)
+        env_keep_alive = os.environ.get("BOOK_ANALYZER_OLLAMA_KEEP_ALIVE", "").strip()
+        self.keep_alive = env_keep_alive if (keep_alive == DEFAULT_KEEP_ALIVE and env_keep_alive) else keep_alive
 
     def chat(self, system: str, prompt: str, *, schema: dict) -> str:
         """Send UTF-8 messages to localhost and return assistant content."""
@@ -167,9 +173,11 @@ class OllamaClient:
             "think": self.think,
             "options": {"temperature": 0, "num_predict": 512},
         }
+        if self.keep_alive is not None:
+            payload["keep_alive"] = self.keep_alive
         if self.context_limit is not None:
             payload["options"]["num_ctx"] = self.context_limit
-        connection = HTTPConnection("localhost", 11434, timeout=self.timeout)
+        connection = HTTPConnection(OLLAMA_HOST, OLLAMA_PORT, timeout=self.timeout)
         try:
             connection.request(
                 "POST", "/api/chat", json.dumps(payload, ensure_ascii=False).encode("utf-8"),

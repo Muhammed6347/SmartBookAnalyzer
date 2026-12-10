@@ -1,0 +1,13 @@
+{
+  "stage": "after",
+  "ocr_6pages_seq_cached_lang_ms": 5527.2,
+  "ocr_6pages_parallel_4workers_ms": 1936.5,
+  "ocr_seq_mean_cer": 0.0,
+  "ocr_par_mean_cer": 0.0,
+  "ocr_cer_delta": 0.0,
+  "llm_3calls_ms": [
+    9380.7,
+    9135.9,
+    9150.1
+  ]
+}

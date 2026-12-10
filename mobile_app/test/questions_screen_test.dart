@@ -16,6 +16,13 @@ class _Questions extends DocumentService {
     calls.add((id, question));
     return result.future;
   }
+
+  @override
+  Future<BookAnswer> askWithStrategy(
+    String id,
+    String question, {
+    bool grounded = false,
+  }) => ask(id, question);
 }
 
 void main() {

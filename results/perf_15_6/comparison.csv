@@ -1,0 +1,3 @@
+metric,before_ms,after_ms,speedup_x,accuracy_note
+ocr_6pages_auto_quality_ms,6696.6,1936.5,3.46,"CER seq=0.000000, par=0.000000, delta=0.000000"
+ollama_warm_call_median_ms,11638.4,9150.1,1.27,"127.0.0.1 + keep_alive=15m (same qwen3:4b, think=False, num_ctx=4096)"
